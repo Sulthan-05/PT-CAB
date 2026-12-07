@@ -587,6 +587,9 @@
 		|| strpos($current_url, 'admin/foot') === 0;
 	$is_produk = strpos($current_url, 'admin/kategori') === 0
 		|| strpos($current_url, 'admin/produk') === 0;
+	$is_kontak = strpos($current_url, 'admin/kontak') === 0
+		|| strpos($current_url, 'admin/kontak/pesan') === 0;
+	
 	?>
 
 	<div class="overlay" id="overlay"></div>
@@ -672,10 +675,21 @@
 					</a>
 				</li>
 
+				<li class="menu-dropdown <?= $is_kontak ? 'open' : '' ?>">
+					<a href="javascript:void(0)" class="dropdown-toggle <?= $is_kontak ? 'active' : '' ?>">
+						<span>Kontak</span>
+						<i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+					</a>
+					<ul class="submenu">
+						<li><a href="<?= base_url('admin/kontak') ?>" class="<?= strpos($current_url, 'admin/kontak') === 0 ? 'active' : '' ?>">Informasi Kontak</a></li>
+						<li><a href="<?= base_url('admin/kontak/pesan') ?>" class="<?= strpos($current_url, 'admin/kontak/pesan') === 0 ? 'active' : '' ?>">Pesan Masuk</a></li>
+					</ul>
+				</li>
+
 				<!-- <li><a href="#"><span>Informasi</span></a></li> -->
 				<!-- <li><a href="#"><span>Jajaran Anggota Struktur</span></a></li> -->
 				<!-- <li><a href="#"><span>Fasilitas</span></a></li> -->
-				<li><a href="#"><span>Kontak</span></a></li>
+				<!-- <li><a href="#"><span>Kontak</span></a></li> -->
 				<li><a href="#"><span>Story</span></a></li>
 			</ul>
 		</div>

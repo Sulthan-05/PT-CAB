@@ -1,161 +1,160 @@
 
-<?php
-$is_edit = !empty($fasilitas);
-$aksi = $is_edit
-    ? base_url('admin/fasilitas/update/' . $fasilitas['id_fasilitas'])
-    : base_url('admin/fasilitas/simpan');
-?>
-
 <?php include(APPPATH . 'views/layout/head.php'); ?>
 
 <style>
+/* =========================
+   FORM FASILITAS
+========================= */
 .fasilitas-form-content {
     padding: 0 30px 30px;
     color: #17345f;
 }
+
 .fasilitas-form-header {
-    background: linear-gradient(120deg,#0b3479,#164b9b);
+    background: linear-gradient(120deg, #0b3479, #164b9b);
     color: #fff;
     padding: 28px 35px;
     border-radius: 16px;
     margin-bottom: 25px;
-    box-shadow: 0 5px 15px rgba(11,52,121,.12);
+    box-shadow: 0 5px 15px rgba(11, 52, 121, .12);
 }
+
 .fasilitas-form-header h1 {
     font-size: 24px;
     font-weight: 700;
     margin: 0 0 7px;
 }
+
 .fasilitas-form-header p {
     font-size: 13px;
     color: #e1eaff;
     margin: 0;
 }
+
 .fasilitas-form-alert {
     padding: 13px 17px;
     border-radius: 9px;
     margin-bottom: 20px;
+    font-size: 13px;
     background: #fff0f0;
     color: #c52b35;
     border: 1px solid #f3c5c5;
-    font-size: 13px;
 }
+
 .fasilitas-form-card {
     background: #fff;
     border: 1px solid #e7edf5;
     border-radius: 14px;
     padding: 25px;
-    box-shadow: 0 4px 13px rgba(20,48,86,.045);
+    box-shadow: 0 4px 13px rgba(20, 48, 86, .045);
 }
-.fasilitas-form-card h2 {
-    font-size: 18px;
+
+.fasilitas-form-group {
+    margin-bottom: 20px;
+}
+
+.fasilitas-form-group label {
+    display: block;
+    font-size: 13px;
     font-weight: 700;
     color: #17345f;
-    margin-bottom: 22px;
+    margin-bottom: 8px;
 }
-.fasilitas-form-label {
-    display: block;
-    color: #334b6e;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 9px;
-}
-.fasilitas-form-label span {
-    color: #d33a42;
-}
+
 .fasilitas-form-control {
     width: 100%;
     border: 1px solid #dce5f1;
-    background: #fff;
     border-radius: 9px;
-    padding: 11px 13px;
-    outline: none;
+    padding: 12px 14px;
+    font-size: 13px;
     color: #334b6e;
-    font-size: 12px;
+    outline: none;
+    background: #fff;
 }
+
 .fasilitas-form-control:focus {
     border-color: #2360b4;
-    box-shadow: 0 0 0 3px rgba(35,96,180,.09);
+    box-shadow: 0 0 0 3px rgba(35, 96, 180, .09);
 }
+
+textarea.fasilitas-form-control {
+    min-height: 130px;
+    resize: vertical;
+}
+
 .fasilitas-form-hint {
-    display: block;
     color: #8796aa;
     font-size: 11px;
     margin-top: 7px;
 }
+
 .fasilitas-preview {
-    margin-top: 14px;
-}
-.fasilitas-preview p {
-    color: #74849b;
-    font-size: 12px;
-    margin-bottom: 8px;
-}
-.fasilitas-preview img {
-    width: 145px;
-    height: 120px;
+    width: 190px;
+    height: 125px;
     object-fit: cover;
-    border-radius: 9px;
+    border-radius: 10px;
     border: 1px solid #e7edf5;
+    display: block;
+    margin-bottom: 10px;
 }
+
 .fasilitas-form-actions {
     display: flex;
     justify-content: flex-end;
-    gap: 9px;
-    margin-top: 25px;
-    padding-top: 20px;
+    gap: 10px;
     border-top: 1px solid #edf1f6;
+    padding-top: 20px;
 }
+
 .btn-form {
+    border: none;
+    border-radius: 8px;
     padding: 11px 18px;
-    border-radius: 9px;
     font-size: 12px;
     font-weight: 700;
     text-decoration: none;
-    border: none;
-    transition: .2s;
     cursor: pointer;
+    transition: .2s;
 }
-.btn-form-back {
-    background: #e8f0ff;
-    color: #1750a0;
-}
-.btn-form-back:hover {
-    background: #1750a0;
-    color: #fff;
-}
-.btn-form-save {
+
+.btn-form-primary {
     background: #ffa412;
     color: #102e5c;
 }
-.btn-form-save:hover {
+
+.btn-form-primary:hover {
     background: #ffb52e;
     color: #102e5c;
-    transform: translateY(-2px);
 }
-@media(max-width:768px) {
-    .fasilitas-form-content {
-        padding: 0 20px 25px;
-    }
-    .fasilitas-form-header {
-        padding: 23px 20px;
-    }
+
+.btn-form-secondary {
+    background: #edf2f8;
+    color: #526783;
 }
-@media(max-width:560px) {
+
+.btn-form-secondary:hover {
+    background: #dfe8f3;
+    color: #334b6e;
+}
+
+@media (max-width:768px) {
     .fasilitas-form-content {
         padding: 0 15px 20px;
     }
-    .fasilitas-form-header h1 {
-        font-size: 21px;
+
+    .fasilitas-form-header {
+        padding: 23px 20px;
     }
+
     .fasilitas-form-card {
         padding: 18px;
     }
+
     .fasilitas-form-actions {
-        flex-direction: column-reverse;
+        flex-direction: column;
     }
+
     .btn-form {
-        width: 100%;
         text-align: center;
     }
 }
@@ -163,11 +162,18 @@ $aksi = $is_edit
 
 <div class="fasilitas-form-content">
 
+    <!-- HEADER -->
     <div class="fasilitas-form-header">
-        <h1><?= $is_edit ? 'Edit Fasilitas' : 'Tambah Fasilitas' ?></h1>
-        <p><?= $is_edit ? 'Perbarui informasi fasilitas perusahaan.' : 'Tambahkan informasi fasilitas baru perusahaan.' ?></p>
+        <h1><?= html_escape($judul_form) ?></h1>
+
+        <p>
+            <?= $aksi === 'tambah'
+                ? 'Tambahkan fasilitas perusahaan PT Citra Abadi Bermartabat.'
+                : 'Perbarui informasi fasilitas PT Citra Abadi Bermartabat.' ?>
+        </p>
     </div>
 
+    <!-- NOTIFIKASI -->
     <?php if ($this->session->flashdata('error')): ?>
         <div class="fasilitas-form-alert">
             <i class="fa-solid fa-circle-exclamation"></i>
@@ -175,65 +181,177 @@ $aksi = $is_edit
         </div>
     <?php endif; ?>
 
+    <!-- FORM -->
     <div class="fasilitas-form-card">
-        <h2>Informasi Fasilitas</h2>
 
-        <form action="<?= $aksi ?>" method="POST" enctype="multipart/form-data">
-            <div class="row g-4">
+        <form
+            method="post"
+            action="<?= $aksi === 'tambah'
+                ? base_url('admin/fasilitas/simpan')
+                : base_url('admin/fasilitas/update/' . $fasilitas['id_fasilitas']) ?>"
+            enctype="multipart/form-data"
+        >
 
-                <div class="col-md-6">
-                    <label class="fasilitas-form-label">Nama Fasilitas <span>*</span></label>
-                    <input type="text" name="nama_fasilitas" class="fasilitas-form-control" maxlength="255" required
-                           value="<?= $is_edit ? html_escape($fasilitas['nama_fasilitas']) : '' ?>"
-                           placeholder="Masukkan nama fasilitas">
+            <?php if ($this->config->item('csrf_protection')): ?>
+                <input
+                    type="hidden"
+                    name="<?= $this->security->get_csrf_token_name() ?>"
+                    value="<?= $this->security->get_csrf_hash() ?>"
+                >
+            <?php endif; ?>
+
+            <!-- NAMA FASILITAS -->
+            <div class="fasilitas-form-group">
+
+                <label>Nama Fasilitas</label>
+
+                <input
+                    type="text"
+                    name="nama_fasilitas"
+                    class="fasilitas-form-control"
+                    placeholder="Contoh: Area Produksi, Pecah Kulit, Katalog Produk"
+                    value="<?= html_escape($fasilitas['nama_fasilitas']) ?>"
+                    required
+                >
+
+            </div>
+
+            <!-- KATEGORI -->
+            <div class="fasilitas-form-group">
+
+                <label>Kategori Fasilitas</label>
+
+                <select
+                    name="kategori"
+                    class="fasilitas-form-control"
+                    required
+                >
+                    <option
+                        value="Umum"
+                        <?= $fasilitas['kategori'] === 'Umum' ? 'selected' : '' ?>
+                    >
+                        Umum
+                    </option>
+
+                    <option
+                        value="Supplier"
+                        <?= $fasilitas['kategori'] === 'Supplier' ? 'selected' : '' ?>
+                    >
+                        Supplier
+                    </option>
+
+                    <option
+                        value="Customer"
+                        <?= $fasilitas['kategori'] === 'Customer' ? 'selected' : '' ?>
+                    >
+                        Customer
+                    </option>
+                </select>
+
+                <div class="fasilitas-form-hint">
+                    Umum untuk fasilitas perusahaan, Supplier untuk layanan pemasok,
+                    dan Customer untuk layanan pembeli.
                 </div>
 
-                <div class="col-md-6">
-                    <label class="fasilitas-form-label">Kategori Fasilitas <span>*</span></label>
-                    <select name="kategori" class="fasilitas-form-control" required>
-                        <option value="">Pilih Kategori</option>
-                        <?php foreach ($kategori as $k): ?>
-                            <option value="<?= html_escape($k) ?>"
-                                <?= $is_edit && $fasilitas['kategori'] === $k ? 'selected' : '' ?>>
-                                <?= html_escape($k) ?>
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
+            </div>
+
+            <!-- DESKRIPSI -->
+            <div class="fasilitas-form-group">
+
+                <label>Deskripsi Fasilitas</label>
+
+                <textarea
+                    name="deskripsi"
+                    class="fasilitas-form-control"
+                    placeholder="Tuliskan penjelasan mengenai fasilitas..."
+                ><?= html_escape($fasilitas['deskripsi']) ?></textarea>
+
+            </div>
+
+            <!-- FOTO LAMA -->
+            <?php if ($aksi === 'edit'): ?>
+
+                <div class="fasilitas-form-group">
+
+                    <label>Foto Saat Ini</label>
+
+                    <?php if (
+                        !empty($fasilitas['foto']) &&
+                        file_exists(FCPATH . 'assets/uploads/fasilitas/' . $fasilitas['foto'])
+                    ): ?>
+
+                        <img
+                            src="<?= base_url('assets/uploads/fasilitas/' . rawurlencode($fasilitas['foto'])) ?>"
+                            class="fasilitas-preview"
+                            alt="Foto fasilitas"
+                        >
+
+                    <?php else: ?>
+
+                        <p class="fasilitas-form-hint">
+                            Belum ada foto yang diunggah.
+                        </p>
+
+                    <?php endif; ?>
+
                 </div>
 
-                <div class="col-md-6">
-                    <label class="fasilitas-form-label">Foto Fasilitas</label>
-                    <input type="file" name="foto" class="fasilitas-form-control" accept=".jpg,.jpeg,.png,.webp">
-                    <small class="fasilitas-form-hint">Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.</small>
+            <?php endif; ?>
 
-                    <?php if ($is_edit && !empty($fasilitas['foto']) && file_exists(FCPATH . 'assets/uploads/fasilitas/' . $fasilitas['foto'])): ?>
-                        <div class="fasilitas-preview">
-                            <p>Foto saat ini:</p>
-                            <img src="<?= base_url('assets/uploads/fasilitas/' . rawurlencode($fasilitas['foto'])) ?>" alt="Foto fasilitas">
-                            <small class="fasilitas-form-hint">Kosongkan jika tidak ingin mengganti foto.</small>
-                        </div>
+            <!-- UPLOAD FOTO -->
+            <div class="fasilitas-form-group">
+
+                <label>
+                    <?= $aksi === 'tambah'
+                        ? 'Foto Fasilitas'
+                        : 'Ganti Foto (Opsional)' ?>
+                </label>
+
+                <input
+                    type="file"
+                    name="foto"
+                    class="fasilitas-form-control"
+                    accept=".jpg,.jpeg,.png,.webp"
+                >
+
+                <div class="fasilitas-form-hint">
+                    Format JPG, JPEG, PNG, atau WEBP. Maksimal 3 MB.
+
+                    <?php if ($aksi === 'edit'): ?>
+                        Kosongkan jika tidak ingin mengganti foto.
                     <?php endif; ?>
                 </div>
 
-                <div class="col-12">
-                    <label class="fasilitas-form-label">Deskripsi Fasilitas</label>
-                    <textarea name="deskripsi" class="fasilitas-form-control" rows="5"
-                              placeholder="Jelaskan fasilitas perusahaan"><?= $is_edit ? html_escape($fasilitas['deskripsi']) : '' ?></textarea>
-                </div>
-
             </div>
 
+            <!-- TOMBOL -->
             <div class="fasilitas-form-actions">
-                <a href="<?= base_url('admin/fasilitas') ?>" class="btn-form btn-form-back">
-                    <i class="fa-solid fa-arrow-left"></i> Kembali
+
+                <a
+                    href="<?= base_url('admin/fasilitas') ?>"
+                    class="btn-form btn-form-secondary"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Kembali
                 </a>
-                <button type="submit" class="btn-form btn-form-save">
+
+                <button
+                    type="submit"
+                    class="btn-form btn-form-primary"
+                >
                     <i class="fa-solid fa-floppy-disk"></i>
-                    <?= $is_edit ? 'Simpan Perubahan' : 'Simpan Fasilitas' ?>
+
+                    <?= $aksi === 'tambah'
+                        ? 'Simpan Fasilitas'
+                        : 'Simpan Perubahan' ?>
                 </button>
+
             </div>
+
         </form>
+
     </div>
+
 </div>
 
 <?php include(APPPATH . 'views/layout/foot.php'); ?>
