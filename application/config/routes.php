@@ -50,8 +50,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 |		my-controller/my-method	-> my_controller/my_method
 */
 $route['default_controller'] = 'home';
+$route['beranda'] = 'home/index';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
+$route['admin/dashboard'] = 'admin/dashboard/index';
 $route['admin/footer'] = 'foot/index';
 $route['admin/footer/simpan'] = 'foot/simpan';
 $route['admin/anggota_struktur'] = 'admin/anggota_struktur/index';

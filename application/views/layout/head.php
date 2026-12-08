@@ -606,8 +606,8 @@
 
 			<ul class="sidebar-menu">
 				<li>
-					<a href="<?= base_url('home') ?>"
-						class="<?= in_array($current_url, ['home', 'admin/dashboard']) ? 'active' : '' ?>">
+					<a href="<?= base_url('admin/dashboard') ?>"
+						class="<?= $current_url === 'admin/dashboard' ? 'active' : '' ?>">
 						<span>Dashboard</span>
 					</a>
 				</li>

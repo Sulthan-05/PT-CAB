@@ -1,4 +1,4 @@
-<?php include('layout/head.php') ?>
+<?php include(APPPATH . 'views/layout/head.php'); ?>
 <!-- Area Konten -->
 <div class="content-area">
     <!-- Banner Biru -->
@@ -51,4 +51,4 @@
 
     </div>
 </div>
-<?php include('layout/foot.php') ?>
+<?php include(APPPATH . 'views/layout/foot.php'); ?>

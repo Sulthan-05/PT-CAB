@@ -36,7 +36,7 @@ class Auth extends CI_Controller
                 'role' => $data->role,
             ];
             $this->session->set_userdata($data);
-            redirect('home');
+            redirect('admin/dashboard');
         } else {
             $this->session->set_flashdata('alert', '
             <div class="p-3 mb-4 text-sm text-red-800 rounded-md bg-red-50 border border-red-200">
