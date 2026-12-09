@@ -2,6 +2,10 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+/* =========================
+   HELPER DATA
+========================= */
+
 $cabGetHome = function ($data, $key, $default = '') {
     if (is_array($data)) {
         return isset($data[$key]) ? $data[$key] : $default;
@@ -28,8 +32,15 @@ $cabImageUrl = function ($path, $fallback = 'assets/images/pabrik-cab.webp') {
     return base_url(ltrim($path, '/'));
 };
 
-/* DATA BERANDA */
-$cabBannerTitle = $cabGetHome($beranda ?? null, 'judul_banner', 'Beras Berkualitas untuk Kebutuhan Indonesia');
+/* =========================
+   DATA BERANDA
+========================= */
+
+$cabBannerTitle = $cabGetHome(
+    $beranda ?? null,
+    'judul_banner',
+    'Pusat Industri Penggilingan Padi & Distribusi Beras Berkualitas Terpadu'
+);
 
 $cabBannerDescription = $cabGetHome(
     $beranda ?? null,
@@ -43,17 +54,31 @@ $cabBannerImage = $cabGetHome(
     'assets/images/pabrik-cab.webp'
 );
 
+/* =========================
+   DATA HEADER
+========================= */
+
+$cabCompanyName = $cabGetHome(
+    $header ?? null,
+    'nama_perusahaan',
+    'PT Citra Abadi Bermartabat'
+);
+
 $cabBannerButton = $cabGetHome(
-    $beranda ?? null,
+    $header ?? null,
     'teks_cta',
-    'Kenali Perusahaan Kami'
+    'Belanja Produk Beras'
 );
 
 $cabBannerButtonUrl = $cabGetHome(
-    $beranda ?? null,
+    $header ?? null,
     'url_cta',
-    'tentang'
+    ''
 );
+
+/* =========================
+   GAMBAR BANNER
+========================= */
 
 $cabBannerImages = [];
 
@@ -62,7 +87,11 @@ if (!empty($cabBannerImage)) {
 }
 
 foreach (['gambar_banner_2', 'gambar_banner_3'] as $field) {
-    $extraImage = $cabGetHome($beranda ?? null, $field, '');
+    $extraImage = $cabGetHome(
+        $beranda ?? null,
+        $field,
+        ''
+    );
 
     if (!empty($extraImage)) {
         $cabBannerImages[] = $cabImageUrl($extraImage);
@@ -73,8 +102,15 @@ if (empty($cabBannerImages)) {
     $cabBannerImages[] = base_url('assets/images/pabrik-cab.webp');
 }
 
-/* DATA PROFIL */
-$cabProfileDescription = $cabGetHome($profil ?? null, 'deskripsi', '');
+/* =========================
+   DATA PROFIL PERUSAHAAN
+========================= */
+
+$cabProfileDescription = $cabGetHome(
+    $profil ?? null,
+    'deskripsi',
+    ''
+);
 
 $cabProfileName = $cabGetHome(
     $profil ?? null,
@@ -82,25 +118,49 @@ $cabProfileName = $cabGetHome(
     'PT Citra Abadi Bermartabat'
 );
 
-$cabStat1Value = $cabGetHome($beranda ?? null, 'statistik_1_nilai', '');
-$cabStat1Label = $cabGetHome($beranda ?? null, 'statistik_1_label', '');
+/* =========================
+   DATA STATISTIK BERANDA
+========================= */
 
-$cabStat2Value = $cabGetHome($beranda ?? null, 'statistik_2_nilai', '');
-$cabStat2Label = $cabGetHome($beranda ?? null, 'statistik_2_label', '');
+$cabStat1Value = $cabGetHome(
+    $beranda ?? null,
+    'statistik_1_nilai',
+    ''
+);
 
-$cabProductCount = (!empty($produk) && is_countable($produk))
-    ? count($produk)
-    : 0;
+$cabStat1Label = $cabGetHome(
+    $beranda ?? null,
+    'statistik_1_label',
+    ''
+);
+
+$cabStat2Value = $cabGetHome(
+    $beranda ?? null,
+    'statistik_2_nilai',
+    ''
+);
+
+$cabStat2Label = $cabGetHome(
+    $beranda ?? null,
+    'statistik_2_label',
+    ''
+);
+
+/* =========================
+   URL TOMBOL CTA
+========================= */
 
 if (empty($cabBannerButtonUrl)) {
-    $cabBannerButtonUrl = 'tentang';
+    $cabBannerButtonUrl = '#produk';
 }
 
 if (
     !preg_match('/^https?:\/\//i', $cabBannerButtonUrl) &&
     strpos($cabBannerButtonUrl, '#') !== 0
 ) {
-    $cabBannerButtonUrl = base_url(ltrim($cabBannerButtonUrl, '/'));
+    $cabBannerButtonUrl = base_url(
+        ltrim($cabBannerButtonUrl, '/')
+    );
 }
 ?>
 
@@ -119,7 +179,10 @@ if (
         margin: 0 auto;
     }
 
-    /* HERO IMAGE */
+    /* =========================
+       HERO IMAGE
+    ========================= */
+
     .cab-hero-image-section {
         padding: 0;
         background: #fff;
@@ -174,7 +237,10 @@ if (
         border-radius: 5px;
     }
 
-    /* HERO TEXT + MOTIF BATIK KAWUNG */
+    /* =========================
+       HERO TEXT + MOTIF BATIK KAWUNG
+    ========================= */
+
     .cab-hero-content {
         position: relative;
         overflow: hidden;
@@ -275,10 +341,13 @@ if (
         transform: translateY(-2px);
     }
 
-    /* STATISTIK */
+    /* =========================
+       STATISTIK
+    ========================= */
+
     .cab-hero-stats {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 15px;
         margin-top: 46px;
     }
@@ -308,7 +377,10 @@ if (
         line-height: 1.5;
     }
 
-    /* TENTANG KAMI */
+    /* =========================
+       TENTANG KAMI
+    ========================= */
+
     .cab-about-section {
         padding: 82px 0 88px;
         background: linear-gradient(180deg, #f8fbff 0%, #fff 100%);
@@ -392,7 +464,10 @@ if (
         background: #0d47a1;
     }
 
-    /* RESPONSIVE */
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
     @media (max-width: 768px) {
         .cab-section-container {
             width: calc(100% - 32px);
@@ -484,7 +559,10 @@ if (
 
 <main class="cab-home">
 
-    <!-- BANNER IMAGE -->
+    <!-- =========================
+         BANNER IMAGE
+    ========================== -->
+
     <section class="cab-hero-image-section">
         <div class="cab-hero-image-frame">
 
@@ -496,40 +574,58 @@ if (
                      data-bs-interval="5000">
 
                     <div class="carousel-indicators">
+
                         <?php foreach ($cabBannerImages as $index => $image) : ?>
+
                             <button type="button"
                                     data-bs-target="#cabBannerCarousel"
                                     data-bs-slide-to="<?= $index ?>"
                                     class="<?= $index === 0 ? 'active' : '' ?>"
                                     aria-label="Slide <?= $index + 1 ?>">
                             </button>
+
                         <?php endforeach; ?>
+
                     </div>
 
                     <div class="carousel-inner">
+
                         <?php foreach ($cabBannerImages as $index => $image) : ?>
+
                             <div class="carousel-item <?= $index === 0 ? 'active' : '' ?>">
+
                                 <img src="<?= html_escape($image) ?>"
                                      alt="Banner PT Citra Abadi Bermartabat"
                                      loading="<?= $index === 0 ? 'eager' : 'lazy' ?>">
+
                             </div>
+
                         <?php endforeach; ?>
+
                     </div>
 
                     <button class="carousel-control-prev"
                             type="button"
                             data-bs-target="#cabBannerCarousel"
                             data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+
+                        <span class="carousel-control-prev-icon"
+                              aria-hidden="true"></span>
+
                         <span class="visually-hidden">Sebelumnya</span>
+
                     </button>
 
                     <button class="carousel-control-next"
                             type="button"
                             data-bs-target="#cabBannerCarousel"
                             data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+
+                        <span class="carousel-control-next-icon"
+                              aria-hidden="true"></span>
+
                         <span class="visually-hidden">Selanjutnya</span>
+
                     </button>
 
                 </div>
@@ -545,13 +641,18 @@ if (
         </div>
     </section>
 
-    <!-- HERO TEXT -->
+    <!-- =========================
+         HERO TEXT
+    ========================== -->
+
     <section class="cab-hero-content">
+
         <div class="cab-section-container">
 
             <div class="cab-hero-inner">
 
                 <div>
+
                     <span class="cab-hero-tag">
                         <i class="fa-solid fa-wheat-awn"></i>
                         Mitra Beras Berkualitas
@@ -565,41 +666,67 @@ if (
                         <?= nl2br(html_escape($cabBannerDescription)) ?>
                     </p>
 
+                    <!-- TOMBOL CTA DARI ADMIN HEADER -->
+
                     <div class="cab-hero-actions">
+
                         <a href="<?= html_escape($cabBannerButtonUrl) ?>"
                            class="cab-hero-button">
+
                             <?= html_escape($cabBannerButton) ?>
+
                             <i class="fa-solid fa-arrow-right"></i>
+
                         </a>
+
                     </div>
+
                 </div>
 
-                <!-- STATISTIK -->
+                <!-- =========================
+                     STATISTIK DARI ADMIN BERANDA
+                ========================== -->
+
                 <div class="cab-hero-stats">
 
                     <div class="cab-stat-card">
+
                         <strong>
-                            <?= html_escape($cabStat1Value !== '' ? $cabStat1Value : '01') ?>
+                            <?= html_escape(
+                                $cabStat1Value !== ''
+                                    ? $cabStat1Value
+                                    : '150+ Ton'
+                            ) ?>
                         </strong>
+
                         <span>
-                            <?= html_escape($cabStat1Label !== '' ? $cabStat1Label : 'Komitmen Kualitas') ?>
+                            <?= html_escape(
+                                $cabStat1Label !== ''
+                                    ? $cabStat1Label
+                                    : 'Kapasitas Produksi'
+                            ) ?>
                         </span>
+
                     </div>
 
                     <div class="cab-stat-card">
-                        <strong>
-                            <?= html_escape($cabStat2Value !== '' ? $cabStat2Value : '100%') ?>
-                        </strong>
-                        <span>
-                            <?= html_escape($cabStat2Label !== '' ? $cabStat2Label : 'Mengutamakan Kepuasan') ?>
-                        </span>
-                    </div>
 
-                    <div class="cab-stat-card">
                         <strong>
-                            <?= number_format($cabProductCount, 0, ',', '.') ?>
+                            <?= html_escape(
+                                $cabStat2Value !== ''
+                                    ? $cabStat2Value
+                                    : '100%'
+                            ) ?>
                         </strong>
-                        <span>Produk Unggulan</span>
+
+                        <span>
+                            <?= html_escape(
+                                $cabStat2Label !== ''
+                                    ? $cabStat2Label
+                                    : 'Halal'
+                            ) ?>
+                        </span>
+
                     </div>
 
                 </div>
@@ -607,16 +734,29 @@ if (
             </div>
 
         </div>
+
     </section>
 
-    <!-- TENTANG KAMI -->
+    <!-- =========================
+         TENTANG KAMI
+    ========================== -->
+
     <section class="cab-about-section">
+
         <div class="cab-section-container">
 
             <div class="cab-section-heading">
-                <span class="cab-section-eyebrow">Mengenal Perusahaan</span>
-                <h2 class="cab-section-title">Tentang Kami</h2>
+
+                <span class="cab-section-eyebrow">
+                    Mengenal Perusahaan
+                </span>
+
+                <h2 class="cab-section-title">
+                    Tentang Kami
+                </h2>
+
                 <div class="cab-section-line"></div>
+
             </div>
 
             <div class="cab-about-card">
@@ -626,21 +766,34 @@ if (
                 </h3>
 
                 <p class="cab-about-description">
+
                     <?php if (!empty($cabProfileDescription)) : ?>
+
                         <?= nl2br(html_escape($cabProfileDescription)) ?>
+
                     <?php else : ?>
-                        <?= html_escape($cabProfileName) ?> berkomitmen menghadirkan produk beras berkualitas melalui proses pengolahan dan distribusi yang terpercaya.
+
+                        <?= html_escape($cabProfileName) ?>
+                        berkomitmen menghadirkan produk beras berkualitas
+                        melalui proses pengolahan dan distribusi yang terpercaya.
+
                     <?php endif; ?>
+
                 </p>
 
-                <a href="<?= base_url('tentang') ?>" class="cab-about-link">
+                <a href="<?= base_url('tentang') ?>"
+                   class="cab-about-link">
+
                     Selengkapnya Tentang Kami
+
                     <i class="fa-solid fa-arrow-right"></i>
+
                 </a>
 
             </div>
 
         </div>
+
     </section>
 
 </main>
