@@ -66,13 +66,13 @@ $cabCompanyName = $cabGetHome(
 
 $cabBannerButton = $cabGetHome(
     $header ?? null,
-    'teks_cta',
+    'cta_text',
     'Belanja Produk Beras'
 );
 
 $cabBannerButtonUrl = $cabGetHome(
     $header ?? null,
-    'url_cta',
+    'cta_url',
     ''
 );
 
@@ -110,6 +110,16 @@ $cabProfileDescription = $cabGetHome(
     $profil ?? null,
     'deskripsi',
     ''
+);
+
+$cabProfileDescription = trim(
+    str_replace(["\r\n", "\r"], "\n", (string) $cabProfileDescription)
+);
+
+$cabProfileDescription = preg_replace(
+    "/\n{2,}/",
+    "\n",
+    $cabProfileDescription
 );
 
 $cabProfileName = $cabGetHome(
@@ -150,7 +160,9 @@ $cabStat2Label = $cabGetHome(
    URL TOMBOL CTA
 ========================= */
 
-if (empty($cabBannerButtonUrl)) {
+$cabBannerButtonUrl = trim((string) $cabBannerButtonUrl);
+
+if ($cabBannerButtonUrl === '') {
     $cabBannerButtonUrl = '#produk';
 }
 
@@ -387,7 +399,7 @@ if (
     }
 
     .cab-section-heading {
-        margin-bottom: 35px;
+        margin-bottom: 30px;
         text-align: center;
     }
 
@@ -420,7 +432,7 @@ if (
     .cab-about-card {
         max-width: 1000px;
         margin: auto;
-        padding: 42px 48px;
+        padding: 30px 48px;
         border: 1px solid #f4d994;
         border-radius: 18px;
         background: #fff;
@@ -429,18 +441,18 @@ if (
     }
 
     .cab-about-name {
-        margin: 0 0 20px;
+        margin: 0 0 14px;
         color: #0a2f6c;
         font-size: 19px;
         font-weight: 800;
     }
 
     .cab-about-description {
-        max-width: 820px;
+        max-width: 850px;
         margin: 0 auto;
         color: #64748b;
         font-size: 13px;
-        line-height: 2;
+        line-height: 1.8;
         white-space: pre-line;
     }
 
@@ -448,7 +460,7 @@ if (
         display: inline-flex;
         align-items: center;
         gap: 9px;
-        margin-top: 26px;
+        margin-top: 22px;
         padding: 12px 20px;
         border: 1px solid #0d47a1;
         border-radius: 8px;
@@ -513,7 +525,7 @@ if (
         }
 
         .cab-about-card {
-            padding: 32px 22px;
+            padding: 26px 22px;
         }
     }
 
@@ -552,7 +564,7 @@ if (
         }
 
         .cab-about-card {
-            padding: 28px 18px;
+            padding: 24px 18px;
         }
     }
 </style>
@@ -574,58 +586,42 @@ if (
                      data-bs-interval="5000">
 
                     <div class="carousel-indicators">
-
                         <?php foreach ($cabBannerImages as $index => $image) : ?>
-
                             <button type="button"
                                     data-bs-target="#cabBannerCarousel"
                                     data-bs-slide-to="<?= $index ?>"
                                     class="<?= $index === 0 ? 'active' : '' ?>"
                                     aria-label="Slide <?= $index + 1 ?>">
                             </button>
-
                         <?php endforeach; ?>
-
                     </div>
 
                     <div class="carousel-inner">
-
                         <?php foreach ($cabBannerImages as $index => $image) : ?>
-
                             <div class="carousel-item <?= $index === 0 ? 'active' : '' ?>">
-
                                 <img src="<?= html_escape($image) ?>"
                                      alt="Banner PT Citra Abadi Bermartabat"
                                      loading="<?= $index === 0 ? 'eager' : 'lazy' ?>">
-
                             </div>
-
                         <?php endforeach; ?>
-
                     </div>
 
                     <button class="carousel-control-prev"
                             type="button"
                             data-bs-target="#cabBannerCarousel"
                             data-bs-slide="prev">
-
                         <span class="carousel-control-prev-icon"
                               aria-hidden="true"></span>
-
                         <span class="visually-hidden">Sebelumnya</span>
-
                     </button>
 
                     <button class="carousel-control-next"
                             type="button"
                             data-bs-target="#cabBannerCarousel"
                             data-bs-slide="next">
-
                         <span class="carousel-control-next-icon"
                               aria-hidden="true"></span>
-
                         <span class="visually-hidden">Selanjutnya</span>
-
                     </button>
 
                 </div>
@@ -646,13 +642,10 @@ if (
     ========================== -->
 
     <section class="cab-hero-content">
-
         <div class="cab-section-container">
-
             <div class="cab-hero-inner">
 
                 <div>
-
                     <span class="cab-hero-tag">
                         <i class="fa-solid fa-wheat-awn"></i>
                         Mitra Beras Berkualitas
@@ -669,28 +662,19 @@ if (
                     <!-- TOMBOL CTA DARI ADMIN HEADER -->
 
                     <div class="cab-hero-actions">
-
                         <a href="<?= html_escape($cabBannerButtonUrl) ?>"
                            class="cab-hero-button">
-
                             <?= html_escape($cabBannerButton) ?>
-
                             <i class="fa-solid fa-arrow-right"></i>
-
                         </a>
-
                     </div>
-
                 </div>
 
-                <!-- =========================
-                     STATISTIK DARI ADMIN BERANDA
-                ========================== -->
+                <!-- STATISTIK DARI ADMIN BERANDA -->
 
                 <div class="cab-hero-stats">
 
                     <div class="cab-stat-card">
-
                         <strong>
                             <?= html_escape(
                                 $cabStat1Value !== ''
@@ -706,11 +690,9 @@ if (
                                     : 'Kapasitas Produksi'
                             ) ?>
                         </span>
-
                     </div>
 
                     <div class="cab-stat-card">
-
                         <strong>
                             <?= html_escape(
                                 $cabStat2Value !== ''
@@ -726,15 +708,12 @@ if (
                                     : 'Halal'
                             ) ?>
                         </span>
-
                     </div>
 
                 </div>
 
             </div>
-
         </div>
-
     </section>
 
     <!-- =========================
@@ -742,11 +721,9 @@ if (
     ========================== -->
 
     <section class="cab-about-section">
-
         <div class="cab-section-container">
 
             <div class="cab-section-heading">
-
                 <span class="cab-section-eyebrow">
                     Mengenal Perusahaan
                 </span>
@@ -756,7 +733,6 @@ if (
                 </h2>
 
                 <div class="cab-section-line"></div>
-
             </div>
 
             <div class="cab-about-card">
@@ -766,34 +742,24 @@ if (
                 </h3>
 
                 <p class="cab-about-description">
-
                     <?php if (!empty($cabProfileDescription)) : ?>
-
                         <?= nl2br(html_escape($cabProfileDescription)) ?>
-
                     <?php else : ?>
-
                         <?= html_escape($cabProfileName) ?>
                         berkomitmen menghadirkan produk beras berkualitas
                         melalui proses pengolahan dan distribusi yang terpercaya.
-
                     <?php endif; ?>
-
                 </p>
 
                 <a href="<?= base_url('tentang') ?>"
                    class="cab-about-link">
-
                     Selengkapnya Tentang Kami
-
                     <i class="fa-solid fa-arrow-right"></i>
-
                 </a>
 
             </div>
 
         </div>
-
     </section>
 
 </main>

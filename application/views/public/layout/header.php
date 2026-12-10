@@ -126,7 +126,7 @@ if (!empty($logoUrl) && !preg_match('/^https?:\/\//i', $logoUrl)) {
 
         .cab-navbar-inner {
             width: min(1200px, calc(100% - 48px));
-            min-height: 75px;
+            min-height: 82px;
             margin: auto;
             display: flex;
             align-items: center;
@@ -137,30 +137,30 @@ if (!empty($logoUrl) && !preg_match('/^https?:\/\//i', $logoUrl)) {
         .cab-brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 13px;
             flex-shrink: 0;
             min-width: 250px;
         }
 
         .cab-brand img {
-            width: 48px;
-            height: 48px;
+            width: 54px;
+            height: 54px;
             object-fit: contain;
         }
 
         .cab-brand-text strong {
             display: block;
             color: #0a2f6c;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 800;
             line-height: 1.5;
         }
 
         .cab-brand-text small {
             display: block;
-            margin-top: 2px;
+            margin-top: 3px;
             color: #64748b;
-            font-size: 8px;
+            font-size: 9px;
             font-weight: 700;
             letter-spacing: 1.1px;
         }
@@ -176,7 +176,7 @@ if (!empty($logoUrl) && !preg_match('/^https?:\/\//i', $logoUrl)) {
         .cab-nav-menu a {
             position: relative;
             color: #334155;
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 700;
             white-space: nowrap;
             transition: color .2s;
@@ -205,17 +205,17 @@ if (!empty($logoUrl) && !preg_match('/^https?:\/\//i', $logoUrl)) {
 
         /* LOGIN BUTTON */
         .cab-login-button {
-            min-height: 43px;
+            min-height: 46px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 9px;
-            padding: 0 20px;
+            padding: 0 21px;
             border-radius: 9px;
             color: #0a2f6c !important;
             background: #fbbf24;
             box-shadow: 0 4px 12px rgba(245,158,11,.2);
-            font-size: 10px !important;
+            font-size: 11px !important;
             font-weight: 800 !important;
             white-space: nowrap;
             transition: all .25s ease;
@@ -244,8 +244,21 @@ if (!empty($logoUrl) && !preg_match('/^https?:\/\//i', $logoUrl)) {
         }
 
         @media (max-width: 1100px) {
+            .cab-navbar-inner {
+                gap: 16px;
+            }
+
             .cab-brand {
                 min-width: auto;
+            }
+
+            .cab-brand img {
+                width: 48px;
+                height: 48px;
+            }
+
+            .cab-brand-text strong {
+                font-size: 13px;
             }
 
             .cab-nav-menu {
@@ -253,11 +266,12 @@ if (!empty($logoUrl) && !preg_match('/^https?:\/\//i', $logoUrl)) {
             }
 
             .cab-nav-menu a {
-                font-size: 9px;
+                font-size: 11px;
             }
 
             .cab-login-button {
                 padding: 0 14px;
+                font-size: 10px !important;
             }
         }
 
@@ -294,7 +308,7 @@ if (!empty($logoUrl) && !preg_match('/^https?:\/\//i', $logoUrl)) {
             }
 
             .cab-nav-menu a {
-                font-size: 12px;
+                font-size: 13px;
             }
 
             .cab-nav-menu a:not(.cab-login-button)::after {
@@ -304,6 +318,7 @@ if (!empty($logoUrl) && !preg_match('/^https?:\/\//i', $logoUrl)) {
             .cab-login-button {
                 width: 100%;
                 min-height: 44px;
+                font-size: 12px !important;
             }
         }
 
@@ -433,7 +448,7 @@ if (!empty($logoUrl) && !preg_match('/^https?:\/\//i', $logoUrl)) {
 
             <?php else : ?>
 
-                <a href="<?= base_url() ?>">Beranda</a>
+                <a href="<?= base_url('beranda') ?>">Beranda</a>
                 <a href="<?= base_url('tentang') ?>">Tentang Kami</a>
                 <a href="<?= base_url('produk') ?>">Produk</a>
                 <a href="<?= base_url('informasi') ?>">Informasi</a>
