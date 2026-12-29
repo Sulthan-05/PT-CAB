@@ -10,6 +10,10 @@ if (PHP_SAPI === 'cli') {
     $scheme = $isHttps ? 'https' : 'http';
     $host = !empty($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost';
     $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
+    if ($scriptDir !== '/' && isset($_SERVER['REQUEST_URI']) && stripos($_SERVER['REQUEST_URI'], $scriptDir) === 0) {
+        $scriptDir = substr($_SERVER['REQUEST_URI'], 0, strlen($scriptDir));
+        $_SERVER['SCRIPT_NAME'] = rtrim($scriptDir, '/') . '/index.php';
+    }
     $basePath = rtrim($scriptDir, '/') . '/';
     $config['base_url'] = $scheme . '://' . $host . $basePath;
 }
