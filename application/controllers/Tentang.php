@@ -37,8 +37,17 @@ class Tentang extends CI_Controller
             ->get('website_footer')
             ->row_array();
 
+        $data['banner_slides'] = $this->db
+            ->where('halaman', 'tentang')
+            ->where('is_active', 1)
+            ->order_by('urutan', 'ASC')
+            ->order_by('id_gambar', 'ASC')
+            ->get('website_gambar')
+            ->result_array();
+
         // TAMPILKAN HALAMAN
         $this->load->view('public/layout/header', $data);
+        $this->load->view('public/layout/page_slider', $data);
         $this->load->view('public/tentang/tentang', $data);
         $this->load->view('public/layout/footer', $data);
     }

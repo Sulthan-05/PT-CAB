@@ -39,7 +39,7 @@ $cabFooterDescription = $cabGetFooter(
 );
 
 $cabFooterAddress = $cabGetFooter($footer ?? null, 'alamat', '');
-$cabFooterPhone = $cabGetFooter($footer ?? null, 'telepon', '+62 812-9238-7700');
+$cabFooterPhone = $cabGetFooter($footer ?? null, 'telepon', '+62 812-2908-0618');
 $cabFooterEmail = $cabGetFooter($footer ?? null, 'email', '');
 $cabFooterCopyright = $cabGetFooter($footer ?? null, 'copyright', 'PT Citra Abadi Bermartabat');
 
@@ -50,6 +50,11 @@ $cabFooterYoutube = $cabGetFooter($footer ?? null, 'youtube_url', '');
 $cabFooterMapQuery = !empty($cabFooterAddress)
     ? urlencode($cabFooterAddress)
     : urlencode('PT Citra Abadi Bermartabat Indonesia');
+
+$cabFooterMapEmbed = trim((string) $cabGetFooter($footer ?? null, 'lokasi_map', ''));
+$cabFooterMapSrc = $cabFooterMapEmbed !== ''
+    ? $cabFooterMapEmbed
+    : 'https://www.google.com/maps?q=' . $cabFooterMapQuery . '&output=embed';
 ?>
 
 <style>
@@ -378,7 +383,7 @@ $cabFooterMapQuery = !empty($cabFooterAddress)
 
                 <div class="cab-footer-map">
                     <iframe
-                        src="https://www.google.com/maps?q=<?= $cabFooterMapQuery ?>&output=embed"
+                        src="<?= html_escape($cabFooterMapSrc) ?>"
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"
                         allowfullscreen>
@@ -391,8 +396,7 @@ $cabFooterMapQuery = !empty($cabFooterAddress)
         <!-- COPYRIGHT -->
         <div class="cab-footer-bottom">
             <p>
-                &copy; <?= date('Y') ?>
-                <?= html_escape($cabFooterCopyright) ?>.
+                &copy; <?= preg_match('/^\s*(?:©|\d{4})/', (string) $cabFooterCopyright) ? '' : date('Y') . ' ' ?><?= html_escape($cabFooterCopyright) ?>.
                 All Rights Reserved.
             </p>
 
@@ -405,6 +409,237 @@ $cabFooterMapQuery = !empty($cabFooterAddress)
 
     </div>
 </footer>
+
+<div id="cabWelcomeSplash" class="cab-welcome-splash" aria-hidden="true">
+    <div class="cab-welcome-card">
+        <img src="<?= base_url('assets/images/logo-cab.webp') ?>"
+             alt="Logo PT CAB"
+             class="cab-welcome-logo">
+        <span class="cab-welcome-eyebrow">Selamat Datang di</span>
+        <h2 class="cab-welcome-title">PT Citra Abadi Bermartabat</h2>
+        <p class="cab-welcome-sub">PT CAB &bull; Rice Milling &amp; Distribution</p>
+        <span class="cab-welcome-hint">
+            <i class="fa-regular fa-hand-pointer"></i>
+            Klik di area luar untuk masuk
+        </span>
+    </div>
+</div>
+
+<div id="cabToastWrap" class="cab-toast-wrap" aria-live="polite"></div>
+
+<div id="cabQuickModal" class="cab-modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="cab-modal-dialog">
+        <button type="button" class="cab-modal-close" id="cabModalClose" aria-label="Tutup">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div id="cabModalContent"></div>
+    </div>
+</div>
+
+<button type="button" id="cabScrollTop" class="cab-scroll-top" aria-label="Kembali ke atas">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script>
+(function () {
+    function revealAll() {
+        var nodes = document.querySelectorAll('[data-reveal]');
+        if (!nodes.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+            nodes.forEach(function (el) { el.classList.add('cab-revealed'); });
+            return;
+        }
+
+        var obs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    var el = entry.target;
+                    var delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+                    if (delay > 0) {
+                        el.style.transitionDelay = delay + 'ms';
+                    }
+                    el.classList.add('cab-revealed');
+                    obs.unobserve(el);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+        nodes.forEach(function (el) { obs.observe(el); });
+    }
+
+    function showToast(message, type) {
+        var wrap = document.getElementById('cabToastWrap');
+        if (!wrap) return;
+        var el = document.createElement('div');
+        el.className = 'cab-toast ' + (type || 'info');
+        var icon = type === 'success' ? 'fa-circle-check' : (type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info');
+        el.innerHTML = '<i class="fa-solid ' + icon + '"></i><span></span>';
+        el.querySelector('span').textContent = message;
+        wrap.appendChild(el);
+        setTimeout(function () {
+            el.style.transition = 'opacity .25s ease, transform .25s ease';
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(8px)';
+            setTimeout(function () { el.remove(); }, 260);
+        }, 2800);
+    }
+
+    function openModal(html) {
+        var backdrop = document.getElementById('cabQuickModal');
+        var content = document.getElementById('cabModalContent');
+        if (!backdrop || !content) return;
+        content.innerHTML = html;
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        var backdrop = document.getElementById('cabQuickModal');
+        if (!backdrop) return;
+        backdrop.classList.remove('open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        revealAll();
+
+        var splash = document.getElementById('cabWelcomeSplash');
+        if (splash && !sessionStorage.getItem('cab_welcomed')) {
+            sessionStorage.setItem('cab_welcomed', '1');
+            splash.classList.add('show');
+            splash.setAttribute('aria-hidden', 'false');
+
+            function dismissSplash() {
+                if (!splash.classList.contains('show')) return;
+                splash.classList.add('hiding');
+                setTimeout(function () {
+                    splash.classList.remove('show', 'hiding');
+                    splash.setAttribute('aria-hidden', 'true');
+                }, 420);
+            }
+
+            var autoTimer = setTimeout(dismissSplash, 3600);
+            splash.addEventListener('click', function (e) {
+                if (!e.target.closest('.cab-welcome-card')) {
+                    clearTimeout(autoTimer);
+                    dismissSplash();
+                }
+            });
+        }
+
+        var backdrop = document.getElementById('cabQuickModal');
+        var closeBtn = document.getElementById('cabModalClose');
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (backdrop) {
+            backdrop.addEventListener('click', function (e) {
+                if (e.target === backdrop) closeModal();
+            });
+        }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        var scrollBtn = document.getElementById('cabScrollTop');
+        if (scrollBtn) {
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 320) {
+                    scrollBtn.classList.add('visible');
+                } else {
+                    scrollBtn.classList.remove('visible');
+                }
+            }, { passive: true });
+            scrollBtn.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+    });
+
+    function createPager(gridEl, itemSelector, options) {
+        if (!gridEl) return { refresh: function () {} };
+        var opts = options || {};
+        var perPage = opts.perPage || 6;
+        var currentPage = 1;
+
+        var bar = document.createElement('div');
+        bar.className = 'cab-pagination-bar';
+        bar.style.display = 'none';
+        gridEl.insertAdjacentElement('afterend', bar);
+
+        function render(resetPage) {
+            if (resetPage) currentPage = 1;
+            var allItems = Array.prototype.slice.call(gridEl.querySelectorAll(itemSelector));
+            var matched = allItems.filter(function (el) {
+                return el.getAttribute('data-filter-hidden') !== '1';
+            });
+
+            var total = matched.length;
+            var totalPages = Math.max(1, Math.ceil(total / perPage));
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            var startIdx = (currentPage - 1) * perPage;
+            var endIdx = startIdx + perPage;
+
+            allItems.forEach(function (el) {
+                el.style.display = 'none';
+            });
+
+            matched.forEach(function (el, idx) {
+                if (idx >= startIdx && idx < endIdx) {
+                    el.style.display = '';
+                    el.classList.add('cab-revealed');
+                }
+            });
+
+            if (total <= perPage) {
+                bar.style.display = 'none';
+                return;
+            }
+
+            bar.style.display = 'flex';
+            var fromNum = startIdx + 1;
+            var toNum = Math.min(endIdx, total);
+
+            var html = '<span class="cab-pagination-info">Menampilkan <strong>' + fromNum + '–' + toNum + '</strong> dari <strong>' + total + '</strong> data</span>';
+            html += '<div class="cab-pagination-controls">';
+            html += '<button type="button" class="cab-page-btn" data-page="' + (currentPage - 1) + '" ' + (currentPage <= 1 ? 'disabled' : '') + '><i class="fa-solid fa-chevron-left"></i> Sebelumnya</button>';
+            for (var p = 1; p <= totalPages; p++) {
+                html += '<button type="button" class="cab-page-btn ' + (p === currentPage ? 'active' : '') + '" data-page="' + p + '">' + p + '</button>';
+            }
+            html += '<button type="button" class="cab-page-btn" data-page="' + (currentPage + 1) + '" ' + (currentPage >= totalPages ? 'disabled' : '') + '>Selanjutnya <i class="fa-solid fa-chevron-right"></i></button>';
+            html += '</div>';
+            bar.innerHTML = html;
+        }
+
+        bar.addEventListener('click', function (e) {
+            var btn = e.target.closest('.cab-page-btn');
+            if (!btn || btn.disabled) return;
+            var target = parseInt(btn.getAttribute('data-page'), 10);
+            if (!isNaN(target)) {
+                currentPage = target;
+                render(false);
+                var top = gridEl.getBoundingClientRect().top + window.scrollY - 110;
+                window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+            }
+        });
+
+        render(true);
+        return {
+            refresh: function (reset) { render(reset !== false); }
+        };
+    }
+
+    window.CABUI = {
+        revealAll: revealAll,
+        toast: showToast,
+        openModal: openModal,
+        closeModal: closeModal,
+        createPager: createPager
+    };
+})();
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 

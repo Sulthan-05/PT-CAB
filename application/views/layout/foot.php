@@ -49,6 +49,91 @@ document.addEventListener('DOMContentLoaded', function () {
             }, 500);
         }, 3000);
     }
+
+    document.querySelectorAll('.stat-value[data-count]').forEach(function (el) {
+        const target = parseInt(el.getAttribute('data-count'), 10);
+        if (isNaN(target) || target <= 0) return;
+        const duration = 650;
+        const start = performance.now();
+        function step(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased);
+            if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    });
+
+    // Automatic DataTable-style pagination for admin tables
+    document.querySelectorAll('.main-content table').forEach(function (table) {
+        const tbody = table.querySelector('tbody');
+        if (!tbody) return;
+        const rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+        if (rows.length <= 5) return;
+
+        let perPage = 5;
+        let currentPage = 1;
+
+        const bar = document.createElement('div');
+        bar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;margin-top:12px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;font-size:12px;color:#475569;';
+        const parentWrap = table.closest('.table-responsive, .table-wrap') || table;
+        parentWrap.insertAdjacentElement('afterend', bar);
+
+        function renderAdminTable() {
+            const total = rows.length;
+            const totalPages = Math.max(1, Math.ceil(total / perPage));
+            if (currentPage > totalPages) currentPage = totalPages;
+            const start = (currentPage - 1) * perPage;
+            const end = start + perPage;
+
+            rows.forEach(function (tr, i) {
+                tr.style.display = (i >= start && i < end) ? '' : 'none';
+            });
+
+            const fromNum = start + 1;
+            const toNum = Math.min(end, total);
+
+            let btns = '<button type="button" data-p="' + (currentPage - 1) + '" ' + (currentPage <= 1 ? 'disabled' : '') + ' style="padding:6px 11px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#0a2f6c;font-weight:700;cursor:pointer;">&laquo; Sebelumnya</button>';
+            for (let p = 1; p <= totalPages; p++) {
+                const active = p === currentPage;
+                btns += '<button type="button" data-p="' + p + '" style="min-width:32px;height:32px;padding:0 9px;border:1px solid ' + (active ? '#0a2f6c' : '#cbd5e1') + ';border-radius:8px;background:' + (active ? '#0a2f6c' : '#fff') + ';color:' + (active ? '#fff' : '#0a2f6c') + ';font-weight:700;cursor:pointer;">' + p + '</button>';
+            }
+            btns += '<button type="button" data-p="' + (currentPage + 1) + '" ' + (currentPage >= totalPages ? 'disabled' : '') + ' style="padding:6px 11px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#0a2f6c;font-weight:700;cursor:pointer;">Selanjutnya &raquo;</button>';
+
+            bar.innerHTML =
+                '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                    '<span>Tampilkan</span>' +
+                    '<select class="cab-admin-perpage" style="padding:4px 8px;border:1px solid #cbd5e1;border-radius:7px;font-weight:700;color:#0a2f6c;">' +
+                        '<option value="5"' + (perPage === 5 ? ' selected' : '') + '>5</option>' +
+                        '<option value="10"' + (perPage === 10 ? ' selected' : '') + '>10</option>' +
+                        '<option value="25"' + (perPage === 25 ? ' selected' : '') + '>25</option>' +
+                        '<option value="50"' + (perPage === 50 ? ' selected' : '') + '>50</option>' +
+                    '</select>' +
+                    '<span>| Menampilkan <strong>' + fromNum + '&ndash;' + toNum + '</strong> dari <strong>' + total + '</strong> data</span>' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">' + btns + '</div>';
+        }
+
+        bar.addEventListener('change', function (e) {
+            if (e.target.classList.contains('cab-admin-perpage')) {
+                perPage = parseInt(e.target.value, 10) || 5;
+                currentPage = 1;
+                renderAdminTable();
+            }
+        });
+
+        bar.addEventListener('click', function (e) {
+            const btn = e.target.closest('button[data-p]');
+            if (!btn || btn.disabled) return;
+            const p = parseInt(btn.getAttribute('data-p'), 10);
+            if (!isNaN(p)) {
+                currentPage = p;
+                renderAdminTable();
+            }
+        });
+
+        renderAdminTable();
+    });
 });
 </script>
 

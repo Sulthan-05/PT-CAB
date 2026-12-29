@@ -33,6 +33,15 @@
             min-height: 100vh;
         }
 
+        .login-form-side {
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(251, 191, 36, .14), transparent 36%),
+                radial-gradient(circle at 88% 86%, rgba(13, 71, 161, .10), transparent 40%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%230A2F6C' fill-opacity='.08'%3E%3Cellipse cx='18' cy='18' rx='2.2' ry='6.2' transform='rotate(28 18 18)'/%3E%3Cellipse cx='62' cy='24' rx='2.1' ry='5.8' transform='rotate(-35 62 24)'/%3E%3Cellipse cx='38' cy='54' rx='2.2' ry='6' transform='rotate(52 38 54)'/%3E%3Cellipse cx='78' cy='72' rx='2.2' ry='6.2' transform='rotate(-18 78 72)'/%3E%3Cellipse cx='16' cy='78' rx='2' ry='5.5' transform='rotate(-58 16 78)'/%3E%3C/g%3E%3Cg fill='%23D99A0B' fill-opacity='.13'%3E%3Cellipse cx='44' cy='14' rx='1.9' ry='5.4' transform='rotate(-22 44 14)'/%3E%3Cellipse cx='82' cy='40' rx='2' ry='5.6' transform='rotate(40 82 40)'/%3E%3Cellipse cx='58' cy='82' rx='1.9' ry='5.4' transform='rotate(15 58 82)'/%3E%3Cellipse cx='12' cy='46' rx='1.8' ry='5.2' transform='rotate(68 12 46)'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: auto, auto, 96px 96px;
+        }
+
         @media (min-width: 1024px) {
             .login-panel {
                 height: 100vh;
@@ -68,6 +77,7 @@
                     <img
                         src="<?= base_url('assets/images/logo-cab.webp'); ?>"
                         alt="Logo PT CAB"
+                        style="mix-blend-mode: multiply;"
                         class="w-32 h-32 lg:w-28 lg:h-28 object-contain mx-auto mb-3">
 
                     <h1 class="text-3xl font-extrabold text-gray-900">
