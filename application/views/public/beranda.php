@@ -1,4 +1,4 @@
-
+﻿
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
@@ -80,26 +80,48 @@ $cabBannerButtonUrl = $cabGetHome(
    GAMBAR BANNER
 ========================= */
 
-$cabBannerImages = [];
+$cabBannerSlides = [];
 
-if (!empty($cabBannerImage)) {
-    $cabBannerImages[] = $cabImageUrl($cabBannerImage);
-}
-
-foreach (['gambar_banner_2', 'gambar_banner_3'] as $field) {
-    $extraImage = $cabGetHome(
-        $beranda ?? null,
-        $field,
-        ''
-    );
-
-    if (!empty($extraImage)) {
-        $cabBannerImages[] = $cabImageUrl($extraImage);
+if (!empty($banner_slides) && is_array($banner_slides)) {
+    foreach ($banner_slides as $slide) {
+        if (!empty($slide['gambar'])) {
+            $cabBannerSlides[] = [
+                'url' => base_url('assets/uploads/banner/' . ltrim((string) $slide['gambar'], '/')),
+                'judul' => trim((string) ($slide['judul'] ?? ''))
+            ];
+        }
     }
 }
 
-if (empty($cabBannerImages)) {
-    $cabBannerImages[] = base_url('assets/images/pabrik-cab.webp');
+if (empty($cabBannerSlides) && !empty($cabBannerImage)) {
+    $cabBannerSlides[] = [
+        'url' => $cabImageUrl($cabBannerImage),
+        'judul' => ''
+    ];
+}
+
+if (empty($cabBannerSlides)) {
+    foreach (['gambar_banner_2', 'gambar_banner_3'] as $field) {
+        $extraImage = $cabGetHome(
+            $beranda ?? null,
+            $field,
+            ''
+        );
+
+        if (!empty($extraImage)) {
+            $cabBannerSlides[] = [
+                'url' => $cabImageUrl($extraImage),
+                'judul' => ''
+            ];
+        }
+    }
+}
+
+if (empty($cabBannerSlides)) {
+    $cabBannerSlides[] = [
+        'url' => base_url('assets/images/pabrik-cab.webp'),
+        'judul' => ''
+    ];
 }
 
 /* =========================
@@ -179,7 +201,7 @@ if (
 <style>
     .cab-home {
         overflow: hidden;
-        background: #fff;
+        background: transparent;
     }
 
     .cab-home * {
@@ -249,6 +271,41 @@ if (
         border-radius: 5px;
     }
 
+    .cab-slide-caption-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: flex-end;
+        padding: 36px 0 42px;
+        background: linear-gradient(0deg, rgba(6, 26, 66, .80) 0%, rgba(6, 26, 66, .32) 48%, transparent 100%);
+        pointer-events: none;
+    }
+
+    .cab-slide-caption-inner {
+        width: min(1200px, calc(100% - 48px));
+        margin: 0 auto;
+    }
+
+    .cab-slide-eyebrow {
+        display: inline-block;
+        margin-bottom: 8px;
+        color: #fcd34d;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .cab-slide-heading {
+        max-width: 780px;
+        margin: 0;
+        color: #fff;
+        font-size: clamp(22px, 3.6vw, 40px);
+        font-weight: 800;
+        line-height: 1.18;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, .35);
+    }
+
     /* =========================
        HERO TEXT + MOTIF BATIK KAWUNG
     ========================= */
@@ -263,8 +320,8 @@ if (
         background-image:
             linear-gradient(
                 110deg,
-                rgba(10,47,108,.88),
-                rgba(13,71,161,.84)
+                rgba(10,47,108,.74),
+                rgba(13,71,161,.68)
             ),
             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='120' height='120' viewBox='0 0 120 120'%3E%3Cdefs%3E%3Cg id='f'%3E%3Cg fill='none' stroke='%2393C5FD' stroke-opacity='.55' stroke-width='1.3'%3E%3Cellipse cx='0' cy='-17' rx='8' ry='14'/%3E%3Cellipse cx='0' cy='-17' rx='8' ry='14' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-17' rx='8' ry='14' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-17' rx='8' ry='14' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-17' rx='8' ry='14' transform='rotate(288)'/%3E%3C/g%3E%3Cg fill='%23FBBF24' fill-opacity='.8'%3E%3Ccircle cx='0' cy='-21' r='1.7'/%3E%3Ccircle cx='0' cy='-21' r='1.7' transform='rotate(72)'/%3E%3Ccircle cx='0' cy='-21' r='1.7' transform='rotate(144)'/%3E%3Ccircle cx='0' cy='-21' r='1.7' transform='rotate(216)'/%3E%3Ccircle cx='0' cy='-21' r='1.7' transform='rotate(288)'/%3E%3Ccircle r='4.5'/%3E%3C/g%3E%3Ccircle r='8.5' fill='none' stroke='%23FBBF24' stroke-opacity='.65' stroke-width='1' stroke-dasharray='1.5 3'/%3E%3C/g%3E%3Cg id='l' fill='none' stroke='%2393C5FD' stroke-opacity='.5' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M0,-20 C11,-9 11,9 0,20 C-11,9 -11,-9 0,-20Z'/%3E%3Cpath d='M0,-15 L0,15'/%3E%3Cpath d='M0,-7 L6,-12 M0,1 L7,-4 M0,9 L5,5 M0,-7 L-6,-12 M0,1 L-7,-4 M0,9 L-5,5'/%3E%3C/g%3E%3C/defs%3E%3Cuse xlink:href='%23f' transform='translate(60 60)'/%3E%3Cuse xlink:href='%23f' transform='translate(0 0) scale(.62)'/%3E%3Cuse xlink:href='%23f' transform='translate(120 0) scale(.62)'/%3E%3Cuse xlink:href='%23f' transform='translate(0 120) scale(.62)'/%3E%3Cuse xlink:href='%23f' transform='translate(120 120) scale(.62)'/%3E%3Cuse xlink:href='%23l' transform='translate(30 30) rotate(-45)'/%3E%3Cuse xlink:href='%23l' transform='translate(90 30) rotate(45)'/%3E%3Cuse xlink:href='%23l' transform='translate(30 90) rotate(-135)'/%3E%3Cuse xlink:href='%23l' transform='translate(90 90) rotate(135)'/%3E%3Cg fill='%2393C5FD' fill-opacity='.45'%3E%3Ccircle cx='60' cy='14' r='1.5'/%3E%3Ccircle cx='60' cy='106' r='1.5'/%3E%3Ccircle cx='14' cy='60' r='1.5'/%3E%3Ccircle cx='106' cy='60' r='1.5'/%3E%3Ccircle cx='52' cy='8' r='1'/%3E%3Ccircle cx='68' cy='8' r='1'/%3E%3Ccircle cx='52' cy='112' r='1'/%3E%3Ccircle cx='68' cy='112' r='1'/%3E%3Ccircle cx='8' cy='52' r='1'/%3E%3Ccircle cx='8' cy='68' r='1'/%3E%3Ccircle cx='112' cy='52' r='1'/%3E%3Ccircle cx='112' cy='68' r='1'/%3E%3C/g%3E%3C/svg%3E");
 
@@ -395,7 +452,7 @@ if (
 
     .cab-about-section {
         padding: 82px 0 88px;
-        background: linear-gradient(180deg, #f8fbff 0%, #fff 100%);
+        background: transparent;
     }
 
     .cab-section-heading {
@@ -578,15 +635,15 @@ if (
     <section class="cab-hero-image-section">
         <div class="cab-hero-image-frame">
 
-            <?php if (count($cabBannerImages) > 1) : ?>
+            <?php if (count($cabBannerSlides) > 1) : ?>
 
                 <div id="cabBannerCarousel"
-                     class="carousel slide carousel-fade"
+                     class="carousel slide"
                      data-bs-ride="carousel"
-                     data-bs-interval="5000">
+                     data-bs-interval="2500">
 
                     <div class="carousel-indicators">
-                        <?php foreach ($cabBannerImages as $index => $image) : ?>
+                        <?php foreach ($cabBannerSlides as $index => $slideItem) : ?>
                             <button type="button"
                                     data-bs-target="#cabBannerCarousel"
                                     data-bs-slide-to="<?= $index ?>"
@@ -597,11 +654,19 @@ if (
                     </div>
 
                     <div class="carousel-inner">
-                        <?php foreach ($cabBannerImages as $index => $image) : ?>
-                            <div class="carousel-item <?= $index === 0 ? 'active' : '' ?>">
-                                <img src="<?= html_escape($image) ?>"
-                                     alt="Banner PT Citra Abadi Bermartabat"
+                        <?php foreach ($cabBannerSlides as $index => $slideItem) : ?>
+                            <div class="carousel-item <?= $index === 0 ? 'active' : '' ?>" style="position:relative;">
+                                <img src="<?= html_escape($slideItem['url']) ?>"
+                                     alt="<?= !empty($slideItem['judul']) ? html_escape($slideItem['judul']) : 'Banner PT Citra Abadi Bermartabat' ?>"
                                      loading="<?= $index === 0 ? 'eager' : 'lazy' ?>">
+                                <?php if (!empty($slideItem['judul'])) : ?>
+                                    <div class="cab-slide-caption-overlay">
+                                        <div class="cab-slide-caption-inner">
+                                            <span class="cab-slide-eyebrow"><?= html_escape($cabCompanyName) ?></span>
+                                            <h2 class="cab-slide-heading"><?= html_escape($slideItem['judul']) ?></h2>
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
                             </div>
                         <?php endforeach; ?>
                     </div>
@@ -628,9 +693,17 @@ if (
 
             <?php else : ?>
 
-                <img src="<?= html_escape($cabBannerImages[0]) ?>"
-                     alt="PT Citra Abadi Bermartabat"
+                <img src="<?= html_escape($cabBannerSlides[0]['url']) ?>"
+                     alt="<?= !empty($cabBannerSlides[0]['judul']) ? html_escape($cabBannerSlides[0]['judul']) : 'PT Citra Abadi Bermartabat' ?>"
                      loading="eager">
+                <?php if (!empty($cabBannerSlides[0]['judul'])) : ?>
+                    <div class="cab-slide-caption-overlay">
+                        <div class="cab-slide-caption-inner">
+                            <span class="cab-slide-eyebrow"><?= html_escape($cabCompanyName) ?></span>
+                            <h2 class="cab-slide-heading"><?= html_escape($cabBannerSlides[0]['judul']) ?></h2>
+                        </div>
+                    </div>
+                <?php endif; ?>
 
             <?php endif; ?>
 
@@ -643,7 +716,7 @@ if (
 
     <section class="cab-hero-content">
         <div class="cab-section-container">
-            <div class="cab-hero-inner">
+            <div class="cab-hero-inner cab-hero-animate">
 
                 <div>
                     <span class="cab-hero-tag">
@@ -674,7 +747,7 @@ if (
 
                 <div class="cab-hero-stats">
 
-                    <div class="cab-stat-card">
+                    <div class="cab-stat-card" data-reveal data-delay="60">
                         <strong>
                             <?= html_escape(
                                 $cabStat1Value !== ''
@@ -692,7 +765,7 @@ if (
                         </span>
                     </div>
 
-                    <div class="cab-stat-card">
+                    <div class="cab-stat-card" data-reveal data-delay="140">
                         <strong>
                             <?= html_escape(
                                 $cabStat2Value !== ''
@@ -716,6 +789,7 @@ if (
         </div>
     </section>
 
+
     <!-- =========================
          TENTANG KAMI
     ========================== -->
@@ -723,7 +797,7 @@ if (
     <section class="cab-about-section">
         <div class="cab-section-container">
 
-            <div class="cab-section-heading">
+            <div class="cab-section-heading" data-reveal>
                 <span class="cab-section-eyebrow">
                     Mengenal Perusahaan
                 </span>
@@ -735,7 +809,7 @@ if (
                 <div class="cab-section-line"></div>
             </div>
 
-            <div class="cab-about-card">
+            <div class="cab-about-card" data-reveal data-delay="100">
 
                 <h3 class="cab-about-name">
                     <?= html_escape($cabProfileName) ?>

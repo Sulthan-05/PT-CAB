@@ -76,8 +76,17 @@ class Produk extends CI_Controller
             ->get()
             ->result_array();
 
+        $data['banner_slides'] = $this->db
+            ->where('halaman', 'produk')
+            ->where('is_active', 1)
+            ->order_by('urutan', 'ASC')
+            ->order_by('id_gambar', 'ASC')
+            ->get('website_gambar')
+            ->result_array();
+
         // Tampilkan halaman
         $this->load->view('public/layout/header', $data);
+        $this->load->view('public/layout/page_slider', $data);
         $this->load->view('public/produk/produk', $data);
         $this->load->view('public/layout/footer', $data);
     }

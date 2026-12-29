@@ -38,7 +38,7 @@ $cabProdukKategoriUrl = function ($id) use ($keyword) {
 
 <style>
     .cab-product-page {
-        background: #f8fafc;
+        background: transparent;
         min-height: 100vh;
         padding-bottom: 80px;
     }
@@ -48,9 +48,14 @@ $cabProdukKategoriUrl = function ($id) use ($keyword) {
         overflow: hidden;
         padding: 75px 24px 80px;
         color: #fff;
-        background:
-            linear-gradient(115deg, rgba(5, 31, 75, .98), rgba(10, 47, 108, .94)),
-            url("<?= base_url('assets/images/pabrik-cab.webp') ?>") center/cover;
+        background-color: #0A2F6C;
+        background-image:
+            linear-gradient(115deg, rgba(5, 31, 75, .93), rgba(10, 47, 108, .86)),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='120' height='120' viewBox='0 0 120 120'%3E%3Cdefs%3E%3Cg id='f'%3E%3Cg fill='none' stroke='%2393C5FD' stroke-opacity='.55' stroke-width='1.3'%3E%3Cellipse cx='0' cy='-17' rx='8' ry='14'/%3E%3Cellipse cx='0' cy='-17' rx='8' ry='14' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-17' rx='8' ry='14' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-17' rx='8' ry='14' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-17' rx='8' ry='14' transform='rotate(288)'/%3E%3C/g%3E%3Cg fill='%23FBBF24' fill-opacity='.8'%3E%3Ccircle cx='0' cy='-21' r='1.7'/%3E%3Ccircle cx='0' cy='-21' r='1.7' transform='rotate(72)'/%3E%3Ccircle cx='0' cy='-21' r='1.7' transform='rotate(144)'/%3E%3Ccircle cx='0' cy='-21' r='1.7' transform='rotate(216)'/%3E%3Ccircle cx='0' cy='-21' r='1.7' transform='rotate(288)'/%3E%3Ccircle r='4.5'/%3E%3C/g%3E%3Ccircle r='8.5' fill='none' stroke='%23FBBF24' stroke-opacity='.65' stroke-width='1' stroke-dasharray='1.5 3'/%3E%3C/g%3E%3Cg id='l' fill='none' stroke='%2393C5FD' stroke-opacity='.5' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M0,-20 C11,-9 11,9 0,20 C-11,9 -11,-9 0,-20Z'/%3E%3Cpath d='M0,-15 L0,15'/%3E%3Cpath d='M0,-7 L6,-12 M0,1 L7,-4 M0,9 L5,5 M0,-7 L-6,-12 M0,1 L-7,-4 M0,9 L-5,5'/%3E%3C/g%3E%3C/defs%3E%3Cuse xlink:href='%23f' transform='translate(60 60)'/%3E%3Cuse xlink:href='%23f' transform='translate(0 0) scale(.62)'/%3E%3Cuse xlink:href='%23f' transform='translate(120 0) scale(.62)'/%3E%3Cuse xlink:href='%23f' transform='translate(0 120) scale(.62)'/%3E%3Cuse xlink:href='%23f' transform='translate(120 120) scale(.62)'/%3E%3Cuse xlink:href='%23l' transform='translate(30 30) rotate(-45)'/%3E%3Cuse xlink:href='%23l' transform='translate(90 30) rotate(45)'/%3E%3Cuse xlink:href='%23l' transform='translate(30 90) rotate(-135)'/%3E%3Cuse xlink:href='%23l' transform='translate(90 90) rotate(135)'/%3E%3Cg fill='%2393C5FD' fill-opacity='.45'%3E%3Ccircle cx='60' cy='14' r='1.5'/%3E%3Ccircle cx='60' cy='106' r='1.5'/%3E%3Ccircle cx='14' cy='60' r='1.5'/%3E%3Ccircle cx='106' cy='60' r='1.5'/%3E%3Ccircle cx='52' cy='8' r='1'/%3E%3Ccircle cx='68' cy='8' r='1'/%3E%3Ccircle cx='52' cy='112' r='1'/%3E%3Ccircle cx='68' cy='112' r='1'/%3E%3Ccircle cx='8' cy='52' r='1'/%3E%3Ccircle cx='8' cy='68' r='1'/%3E%3Ccircle cx='112' cy='52' r='1'/%3E%3Ccircle cx='112' cy='68' r='1'/%3E%3C/g%3E%3C/svg%3E"),
+            url("<?= base_url('assets/images/pabrik-cab.webp') ?>");
+        background-size: auto, 120px 120px, cover;
+        background-position: center, 0 0, center;
+        background-repeat: no-repeat, repeat, no-repeat;
     }
 
     .cab-product-hero::before {
@@ -486,7 +491,7 @@ $cabProdukKategoriUrl = function ($id) use ($keyword) {
 
     <!-- HERO -->
     <section class="cab-product-hero">
-        <div class="cab-product-hero-inner">
+        <div class="cab-product-hero-inner cab-hero-animate">
 
             <div class="cab-product-eyebrow">
                 Produk PT CAB
@@ -511,63 +516,56 @@ $cabProdukKategoriUrl = function ($id) use ($keyword) {
 
     <div class="cab-product-container">
 
-        <!-- JUDUL DAN PENCARIAN -->
-        <div class="cab-product-toolbar">
+        <!-- JUDUL, DROPDOWN KATEGORI DAN PENCARIAN -->
+        <div class="cab-product-toolbar" data-reveal>
 
             <div class="cab-product-toolbar-title">
                 <h2>Katalog Produk</h2>
-                <p>Pilih produk sesuai kebutuhan Anda.</p>
+                <p>Pilih kategori dan produk sesuai kebutuhan Anda.</p>
             </div>
 
             <form action="<?= base_url('produk') ?>"
                   method="get"
-                  class="cab-product-search">
+                  id="cabProdukFilterForm"
+                  style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
 
-                <?php if (!empty($kategori_aktif)) : ?>
-                    <input type="hidden"
-                           name="kategori"
-                           value="<?= (int) $kategori_aktif ?>">
-                <?php endif; ?>
+                <select name="kategori"
+                        id="cabProdukKategoriSelect"
+                        aria-label="Pilih Kategori Produk"
+                        onchange="this.form.submit()"
+                        style="height:44px;padding:0 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0a2f6c;font-size:13px;font-weight:700;outline:none;cursor:pointer;min-width:190px;">
+                    <option value="">Semua Kategori</option>
+                    <?php foreach ($kategori as $kat) : ?>
+                        <option value="<?= (int) $kat['id_kategori'] ?>"
+                                <?= ((int) $kategori_aktif === (int) $kat['id_kategori']) ? 'selected' : '' ?>>
+                            <?= html_escape($kat['nama_kategori']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
 
-                <input type="text"
-                       name="q"
-                       value="<?= html_escape($keyword) ?>"
-                       placeholder="Cari nama produk...">
+                <div class="cab-product-search">
+                    <input type="text"
+                           name="q"
+                           value="<?= html_escape($keyword) ?>"
+                           placeholder="Cari nama produk...">
 
-                <button type="submit" aria-label="Cari produk">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
+                    <button type="submit" aria-label="Cari produk">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
 
             </form>
 
         </div>
 
-        <!-- FILTER KATEGORI -->
-        <div class="cab-product-categories">
-
-            <a href="<?= base_url('produk') ?>"
-               class="cab-product-category <?= empty($kategori_aktif) ? 'active' : '' ?>">
-                <i class="fa-solid fa-border-all"></i>
-                Semua Produk
-            </a>
-
-            <?php foreach ($kategori as $kat) : ?>
-                <a href="<?= html_escape($cabProdukKategoriUrl($kat['id_kategori'])) ?>"
-                   class="cab-product-category <?= ((int) $kategori_aktif === (int) $kat['id_kategori']) ? 'active' : '' ?>">
-                    <?= html_escape($kat['nama_kategori']) ?>
-                </a>
-            <?php endforeach; ?>
-
-        </div>
-
         <!-- DAFTAR PRODUK -->
-        <div class="cab-product-grid">
+        <div class="cab-product-grid" id="cabProdukGrid">
 
             <?php if (!empty($produk)) : ?>
 
-                <?php foreach ($produk as $item) : ?>
+                <?php foreach ($produk as $idx => $item) : ?>
 
-                    <article class="cab-product-card">
+                    <article class="cab-product-card" data-reveal data-delay="<?= min($idx * 70, 350) ?>">
 
                         <a href="<?= html_escape($cabProdukDetailUrl($item)) ?>"
                            class="cab-product-card-image">
@@ -647,7 +645,7 @@ $cabProdukKategoriUrl = function ($id) use ($keyword) {
         </div>
 
         <!-- CTA -->
-        <section class="cab-product-cta">
+        <section class="cab-product-cta" data-reveal>
 
             <div>
                 <h3>Ingin Mengetahui Informasi Produk Lebih Lanjut?</h3>
@@ -658,7 +656,7 @@ $cabProdukKategoriUrl = function ($id) use ($keyword) {
                 </p>
             </div>
 
-            <a href="<?= base_url('kontak') ?>">
+            <a href="<?= base_url('kontak-kami') ?>">
                 Hubungi Kami
                 <i class="fa-solid fa-arrow-right"></i>
             </a>
@@ -668,3 +666,12 @@ $cabProdukKategoriUrl = function ($id) use ($keyword) {
     </div>
 
 </main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var grid = document.getElementById('cabProdukGrid');
+    if (grid && window.CABUI && window.CABUI.createPager) {
+        window.CABUI.createPager(grid, '.cab-product-card', { perPage: 6 });
+    }
+});
+</script>

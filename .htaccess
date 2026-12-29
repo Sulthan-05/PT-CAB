@@ -1,5 +1,6 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Gunakan /pt-cab/ untuk subfolder Laragon, atau ubah ke / saat di root domain hosting
     RewriteBase /pt-cab/
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d

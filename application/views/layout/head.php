@@ -18,10 +18,97 @@
         }
 
         body {
-            background-color: #f8f9fa;
+            background-color: #f8fafc;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%230A2F6C' fill-opacity='.095'%3E%3Cellipse cx='18' cy='18' rx='2.2' ry='6.2' transform='rotate(28 18 18)'/%3E%3Cellipse cx='62' cy='24' rx='2.1' ry='5.8' transform='rotate(-35 62 24)'/%3E%3Cellipse cx='38' cy='54' rx='2.2' ry='6' transform='rotate(52 38 54)'/%3E%3Cellipse cx='78' cy='72' rx='2.2' ry='6.2' transform='rotate(-18 78 72)'/%3E%3Cellipse cx='16' cy='78' rx='2' ry='5.5' transform='rotate(-58 16 78)'/%3E%3C/g%3E%3Cg fill='%23D99A0B' fill-opacity='.14'%3E%3Cellipse cx='44' cy='14' rx='1.9' ry='5.4' transform='rotate(-22 44 14)'/%3E%3Cellipse cx='82' cy='40' rx='2' ry='5.6' transform='rotate(40 82 40)'/%3E%3Cellipse cx='58' cy='82' rx='1.9' ry='5.4' transform='rotate(15 58 82)'/%3E%3Cellipse cx='12' cy='46' rx='1.8' ry='5.2' transform='rotate(68 12 46)'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 96px 96px;
             min-height: 100vh;
             display: flex;
             overflow-x: hidden
+        }
+
+        @keyframes cabAdminFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-area > * {
+            animation: cabAdminFadeUp .45s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        .content-area > *:nth-child(2) { animation-delay: .06s; }
+        .content-area > *:nth-child(3) { animation-delay: .12s; }
+
+        .content-area .table-responsive,
+        .table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* MOTIF BATIK KAWUNG UNTUK SEMUA BANNER HALAMAN ADMIN */
+        .profil-header,
+        .produk-header,
+        .informasi-header,
+        .fasilitas-header,
+        .anggota-header,
+        .tentang-header,
+        .visi-header,
+        .kontak-header,
+        .kontak-form-header,
+        .pesan-header,
+        .detail-pesan-header,
+        .story-header,
+        .gambar-header {
+            position: relative !important;
+            overflow: hidden !important;
+            background-color: #0A2F6C !important;
+            background-image:
+                linear-gradient(110deg, rgba(10, 47, 108, .76), rgba(13, 71, 161, .68)),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='120' height='120' viewBox='0 0 120 120'%3E%3Cdefs%3E%3Cg id='f'%3E%3Cg fill='none' stroke='%2393C5FD' stroke-opacity='.55' stroke-width='1.3'%3E%3Cellipse cx='0' cy='-17' rx='8' ry='14'/%3E%3Cellipse cx='0' cy='-17' rx='8' ry='14' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-17' rx='8' ry='14' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-17' rx='8' ry='14' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-17' rx='8' ry='14' transform='rotate(288)'/%3E%3C/g%3E%3Cg fill='%23FBBF24' fill-opacity='.8'%3E%3Ccircle cx='0' cy='-21' r='1.7'/%3E%3Ccircle cx='0' cy='-21' r='1.7' transform='rotate(72)'/%3E%3Ccircle cx='0' cy='-21' r='1.7' transform='rotate(144)'/%3E%3Ccircle cx='0' cy='-21' r='1.7' transform='rotate(216)'/%3E%3Ccircle cx='0' cy='-21' r='1.7' transform='rotate(288)'/%3E%3Ccircle r='4.5'/%3E%3C/g%3E%3Ccircle r='8.5' fill='none' stroke='%23FBBF24' stroke-opacity='.65' stroke-width='1' stroke-dasharray='1.5 3'/%3E%3C/g%3E%3Cg id='l' fill='none' stroke='%2393C5FD' stroke-opacity='.5' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M0,-20 C11,-9 11,9 0,20 C-11,9 -11,-9 0,-20Z'/%3E%3Cpath d='M0,-15 L0,15'/%3E%3Cpath d='M0,-7 L6,-12 M0,1 L7,-4 M0,9 L5,5 M0,-7 L-6,-12 M0,1 L-7,-4 M0,9 L-5,5'/%3E%3C/g%3E%3C/defs%3E%3Cuse xlink:href='%23f' transform='translate(60 60)'/%3E%3Cuse xlink:href='%23f' transform='translate(0 0) scale(.62)'/%3E%3Cuse xlink:href='%23f' transform='translate(120 0) scale(.62)'/%3E%3Cuse xlink:href='%23f' transform='translate(0 120) scale(.62)'/%3E%3Cuse xlink:href='%23f' transform='translate(120 120) scale(.62)'/%3E%3Cuse xlink:href='%23l' transform='translate(30 30) rotate(-45)'/%3E%3Cuse xlink:href='%23l' transform='translate(90 30) rotate(45)'/%3E%3Cuse xlink:href='%23l' transform='translate(30 90) rotate(-135)'/%3E%3Cuse xlink:href='%23l' transform='translate(90 90) rotate(135)'/%3E%3Cg fill='%2393C5FD' fill-opacity='.45'%3E%3Ccircle cx='60' cy='14' r='1.5'/%3E%3Ccircle cx='60' cy='106' r='1.5'/%3E%3Ccircle cx='14' cy='60' r='1.5'/%3E%3Ccircle cx='106' cy='60' r='1.5'/%3E%3Ccircle cx='52' cy='8' r='1'/%3E%3Ccircle cx='68' cy='8' r='1'/%3E%3Ccircle cx='52' cy='112' r='1'/%3E%3Ccircle cx='68' cy='112' r='1'/%3E%3Ccircle cx='8' cy='52' r='1'/%3E%3Ccircle cx='8' cy='68' r='1'/%3E%3Ccircle cx='112' cy='52' r='1'/%3E%3Ccircle cx='112' cy='68' r='1'/%3E%3C/g%3E%3C/svg%3E") !important;
+            background-size: auto, 120px 120px !important;
+            background-repeat: repeat !important;
+        }
+
+        .profil-header::after,
+        .produk-header::after,
+        .informasi-header::after,
+        .fasilitas-header::after,
+        .anggota-header::after,
+        .tentang-header::after,
+        .visi-header::after,
+        .kontak-header::after,
+        .kontak-form-header::after,
+        .pesan-header::after,
+        .detail-pesan-header::after,
+        .story-header::after,
+        .gambar-header::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0 0;
+            height: 4px;
+            background: linear-gradient(90deg, #F59E0B, #FBBF24 45%, transparent 100%);
+        }
+
+        .profil-header > *,
+        .produk-header > *,
+        .informasi-header > *,
+        .fasilitas-header > *,
+        .anggota-header > *,
+        .tentang-header > *,
+        .visi-header > *,
+        .kontak-header > *,
+        .kontak-form-header > *,
+        .pesan-header > *,
+        .detail-pesan-header > *,
+        .story-header > *,
+        .gambar-header > * {
+            position: relative;
+            z-index: 1;
         }
 
         /* ── SIDEBAR BASE ── */
@@ -87,15 +174,23 @@
         .logo-box {
             width: 44px;
             height: 44px;
-            background-color: #fca311;
+            background-color: #ffffff;
             color: #083b87;
             display: flex;
             justify-content: center;
             align-items: center;
-            border-radius: 9px;
-            font-size: 14px;
-            font-weight: 700;
+            border-radius: 10px;
+            padding: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+            overflow: hidden;
             flex-shrink: 0;
+        }
+
+        .logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
         }
 
         .brand-text h2 {
@@ -285,11 +380,14 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 20px 30px;
-            background-color: #f8f9fa;
+            padding: 16px 30px;
+            background-color: rgba(248, 250, 252, .88);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #e2e8f0;
             position: sticky;
             top: 0;
             z-index: 900;
+            margin-bottom: 20px;
         }
 
         .menu-toggle {
@@ -609,7 +707,9 @@
 
         <div>
             <div class="sidebar-header">
-                <div class="logo-box">CAB</div>
+                <div class="logo-box">
+                    <img src="<?= base_url('assets/images/logo-cab.webp') ?>" alt="Logo PT CAB">
+                </div>
 
                 <div class="brand-text">
                     <h2>Citra Abadi<br>Bermartabat</h2>
@@ -758,8 +858,16 @@
                 </li>
 
                 <li>
-                    <a href="#">
+                    <a href="<?= base_url('admin/story') ?>"
+                       class="<?= strpos($current_url, 'admin/story') === 0 ? 'active' : '' ?>">
                         <span>Story</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="<?= base_url('admin/gambar') ?>"
+                       class="<?= strpos($current_url, 'admin/gambar') === 0 ? 'active' : '' ?>">
+                        <span>Kelola Gambar</span>
                     </a>
                 </li>
 
