@@ -238,6 +238,14 @@ document.addEventListener('DOMContentLoaded', function () {
                     } catch (e) {}
                 });
 
+                // Tutup semua dropdown lain yang bukan induk dari menu aktif
+                document.querySelectorAll('.menu-dropdown').forEach(function (dd) {
+                    const hasActiveSub = !!dd.querySelector('.submenu a.active');
+                    dd.classList.toggle('open', hasActiveSub);
+                    const toggleBtn = dd.querySelector(':scope > .dropdown-toggle');
+                    if (toggleBtn) toggleBtn.classList.toggle('active', hasActiveSub);
+                });
+
                 if (sidebar) sidebar.classList.remove('open');
                 if (overlay) overlay.classList.remove('active');
 
