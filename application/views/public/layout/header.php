@@ -319,6 +319,21 @@ if (!empty($logoUrl) && !preg_match('/^https?:\/\//i', $logoUrl)) {
             }
         }
 
+        /* TOP SPA PROGRESS BAR */
+        #cabTopProgress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            z-index: 99999;
+            background: linear-gradient(90deg, #0d47a1 0%, #3b82f6 50%, #fbbf24 100%);
+            box-shadow: 0 0 10px rgba(13, 71, 161, .55);
+            opacity: 0;
+            pointer-events: none;
+            transition: width .25s ease, opacity .25s ease;
+        }
+
         /* WELCOME INTRO SPLASH (AIRY BLUE-WHITE-GOLD TRANSLUCENT) */
         .cab-welcome-splash {
             position: fixed;
@@ -740,6 +755,8 @@ if (!empty($logoUrl) && !preg_match('/^https?:\/\//i', $logoUrl)) {
 </head>
 
 <body>
+
+<div id="cabTopProgress" aria-hidden="true"></div>
 
 <!-- TOPBAR -->
 <div class="cab-topbar">
@@ -1285,3 +1302,5 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 <?php endif; ?>
+
+<div id="cabSpaRoot">

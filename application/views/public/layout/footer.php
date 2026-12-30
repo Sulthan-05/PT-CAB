@@ -1,6 +1,9 @@
 
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
+?>
+</div><!-- /#cabSpaRoot -->
+<?php
 
 $cabGetFooter = function ($data, $key, $default = '') {
     if (is_array($data)) {
@@ -731,6 +734,136 @@ $cabFooterMapSrc = $cabFooterMapEmbed !== ''
         closeModal: closeModal,
         createPager: createPager
     };
+
+    // SPA DOM ROUTER + TOP PROGRESS BAR (TANPA HARD REFRESH)
+    var spaRoot = document.getElementById('cabSpaRoot');
+    var topBar = document.getElementById('cabTopProgress');
+    var navSeq = 0;
+
+    function setProgress(pct, show) {
+        if (!topBar) return;
+        topBar.style.opacity = show ? '1' : '0';
+        topBar.style.width = pct + '%';
+    }
+
+    function updateNavActive(targetUrl) {
+        var targetPath = new URL(targetUrl, window.location.origin).pathname.replace(/\/+$/, '');
+        document.querySelectorAll('.cab-nav-menu a:not(.cab-login-button)').forEach(function (a) {
+            var aPath = new URL(a.href, window.location.origin).pathname.replace(/\/+$/, '');
+            a.classList.toggle('active', aPath === targetPath);
+        });
+        var menu = document.getElementById('cabNavMenu');
+        if (menu) menu.classList.remove('show');
+    }
+
+    function runInlineScripts(container) {
+        var origAdd = document.addEventListener.bind(document);
+        var domReadyCallbacks = [];
+        document.addEventListener = function (type, fn, opts) {
+            if (type === 'DOMContentLoaded') {
+                domReadyCallbacks.push(fn);
+                return;
+            }
+            return origAdd(type, fn, opts);
+        };
+
+        try {
+            container.querySelectorAll('script').forEach(function (oldScript) {
+                var s = document.createElement('script');
+                if (oldScript.src) {
+                    s.src = oldScript.src;
+                } else {
+                    s.textContent = oldScript.textContent;
+                }
+                oldScript.parentNode.replaceChild(s, oldScript);
+            });
+            domReadyCallbacks.forEach(function (fn) {
+                try { fn(); } catch (e) {}
+            });
+        } finally {
+            document.addEventListener = origAdd;
+        }
+    }
+
+    function cabNavigate(url, push) {
+        if (!spaRoot || !window.fetch) {
+            window.location.href = url;
+            return;
+        }
+        var mySeq = ++navSeq;
+        setProgress(35, true);
+        spaRoot.style.transition = 'opacity .15s ease';
+        spaRoot.style.opacity = '0.65';
+
+        var progTimer = setTimeout(function () {
+            if (mySeq === navSeq) setProgress(78, true);
+        }, 160);
+
+        fetch(url, { credentials: 'same-origin' })
+            .then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.text();
+            })
+            .then(function (html) {
+                if (mySeq !== navSeq) return;
+                clearTimeout(progTimer);
+                var doc = new DOMParser().parseFromString(html, 'text/html');
+                var nextRoot = doc.getElementById('cabSpaRoot');
+                if (!nextRoot) {
+                    window.location.href = url;
+                    return;
+                }
+                document.title = doc.title || document.title;
+                spaRoot.innerHTML = nextRoot.innerHTML;
+                spaRoot.style.opacity = '1';
+
+                if (push) {
+                    window.history.pushState({ cabSpa: true }, '', url);
+                }
+                updateNavActive(url);
+                runInlineScripts(spaRoot);
+                revealAll();
+                syncViewedStories(state);
+
+                if (window.bootstrap && window.bootstrap.Carousel) {
+                    spaRoot.querySelectorAll('.carousel').forEach(function (el) {
+                        new window.bootstrap.Carousel(el);
+                    });
+                }
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setProgress(100, true);
+                setTimeout(function () {
+                    if (mySeq === navSeq) setProgress(0, false);
+                }, 260);
+            })
+            .catch(function () {
+                clearTimeout(progTimer);
+                window.location.href = url;
+            });
+    }
+
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href]');
+        if (!a) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (a.target === '_blank' || a.hasAttribute('download')) return;
+        var raw = a.getAttribute('href') || '';
+        if (!raw || raw.startsWith('#') || raw.startsWith('javascript:') || raw.startsWith('mailto:') || raw.startsWith('tel:')) return;
+
+        var dest;
+        try { dest = new URL(a.href, window.location.origin); } catch (err) { return; }
+        if (dest.origin !== window.location.origin) return;
+        var p = dest.pathname.toLowerCase();
+        if (p.indexOf('/auth') !== -1 || p.indexOf('/admin') !== -1) return;
+
+        e.preventDefault();
+        cabNavigate(dest.href, true);
+    });
+
+    window.addEventListener('popstate', function () {
+        cabNavigate(window.location.href, false);
+    });
 })();
 </script>
 

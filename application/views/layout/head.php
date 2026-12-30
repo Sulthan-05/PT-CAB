@@ -53,6 +53,20 @@
             -webkit-overflow-scrolling: touch;
         }
 
+        #cabAdminProgress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            z-index: 99999;
+            background: linear-gradient(90deg, #0d47a1 0%, #3b82f6 50%, #fbbf24 100%);
+            box-shadow: 0 0 10px rgba(13, 71, 161, .55);
+            opacity: 0;
+            pointer-events: none;
+            transition: width .25s ease, opacity .25s ease;
+        }
+
         /* MOTIF BATIK KAWUNG UNTUK SEMUA BANNER HALAMAN ADMIN */
         .profil-header,
         .produk-header,
@@ -696,6 +710,8 @@
 </head>
 
 <body>
+
+    <div id="cabAdminProgress" aria-hidden="true"></div>
 
     <?php
     $current_url = strtolower(trim(uri_string(), '/'));
