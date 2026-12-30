@@ -96,14 +96,19 @@ if (!empty($logoUrl) && !preg_match('/^https?:\/\//i', $logoUrl)) {
 
         [data-reveal] {
             opacity: 0;
-            transform: translateY(22px);
-            transition: opacity .55s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1);
+            transform: translateY(30px) scale(.97);
+            transition: opacity .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1);
             will-change: opacity, transform;
         }
 
         [data-reveal].cab-revealed {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
+        }
+
+        .cab-story-ring.viewed::before {
+            background: #cbd5e1 !important;
+            animation: none !important;
         }
 
         .cab-hero-animate {

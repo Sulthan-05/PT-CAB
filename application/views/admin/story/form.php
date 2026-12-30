@@ -22,7 +22,7 @@
         border-radius: 16px;
         padding: 28px;
         box-shadow: 0 8px 24px rgba(15,23,42,.04);
-        max-width: 760px;
+        width: 100%;
     }
     @media (max-width: 768px) {
         .story-content { padding: 0 16px 24px; }

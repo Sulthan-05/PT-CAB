@@ -442,12 +442,91 @@ $cabFooterMapSrc = $cabFooterMapEmbed !== ''
 
 <script>
 (function () {
+    // GLOBAL REACTIVE STATE MANAGEMENT (PUBLIC)
+    var STORAGE_KEY = 'cab_public_state_v1';
+    var listeners = [];
+    var state = (function () {
+        try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : { viewedStories: [], visits: 0 };
+        } catch (e) {
+            return { viewedStories: [], visits: 0 };
+        }
+    })();
+
+    state.visits = (state.visits || 0) + 1;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+
+    var CABStore = {
+        getState: function () { return state; },
+        setState: function (patch) {
+            state = Object.assign({}, state, patch || {});
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            listeners.forEach(function (fn) { try { fn(state); } catch (err) {} });
+        },
+        subscribe: function (fn) {
+            if (typeof fn === 'function') listeners.push(fn);
+        },
+        markStoryViewed: function (key) {
+            var arr = Array.isArray(state.viewedStories) ? state.viewedStories.slice() : [];
+            if (arr.indexOf(key) === -1) {
+                arr.push(key);
+                this.setState({ viewedStories: arr });
+            }
+        }
+    };
+
+    function syncViewedStories(st) {
+        var viewed = st.viewedStories || [];
+        document.querySelectorAll('.cab-story-item').forEach(function (btn) {
+            var title = (btn.querySelector('.cab-story-title') || {}).textContent || '';
+            var ring = btn.querySelector('.cab-story-ring');
+            if (ring && viewed.indexOf(title) !== -1) {
+                ring.classList.add('viewed');
+            }
+        });
+    }
+
+    function animateStatCounters() {
+        document.querySelectorAll('.cab-stat-card strong').forEach(function (el) {
+            if (el.getAttribute('data-counted')) return;
+            var txt = (el.textContent || '').trim();
+            var match = txt.match(/^(\d+)(.*)$/);
+            if (!match) return;
+            el.setAttribute('data-counted', '1');
+            var target = parseInt(match[1], 10);
+            var suffix = match[2] || '';
+            var start = performance.now();
+            var dur = 900;
+            function tick(now) {
+                var p = Math.min((now - start) / dur, 1);
+                var ease = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.round(target * ease) + suffix;
+                if (p < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        });
+    }
+
     function revealAll() {
+        var autoTargets = document.querySelectorAll(
+            '.cab-about-card, .cab-vision-card, .cab-product-card, .cab-info-card, ' +
+            '.cab-fasilitas-card, .cab-org-node, .cab-member-card, .cab-step-card, ' +
+            '.cab-platform-card, .cab-kontak-box, .cab-stat-card'
+        );
+        autoTargets.forEach(function (el, idx) {
+            if (!el.hasAttribute('data-reveal')) {
+                el.setAttribute('data-reveal', '');
+                el.setAttribute('data-delay', String((idx % 4) * 80));
+            }
+        });
+
         var nodes = document.querySelectorAll('[data-reveal]');
         if (!nodes.length) return;
 
         if (!('IntersectionObserver' in window)) {
             nodes.forEach(function (el) { el.classList.add('cab-revealed'); });
+            animateStatCounters();
             return;
         }
 
@@ -460,10 +539,13 @@ $cabFooterMapSrc = $cabFooterMapEmbed !== ''
                         el.style.transitionDelay = delay + 'ms';
                     }
                     el.classList.add('cab-revealed');
+                    if (el.classList.contains('cab-stat-card')) {
+                        animateStatCounters();
+                    }
                     obs.unobserve(el);
                 }
             });
-        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+        }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
 
         nodes.forEach(function (el) { obs.observe(el); });
     }
@@ -505,6 +587,16 @@ $cabFooterMapSrc = $cabFooterMapEmbed !== ''
 
     document.addEventListener('DOMContentLoaded', function () {
         revealAll();
+        syncViewedStories(state);
+        CABStore.subscribe(syncViewedStories);
+
+        document.addEventListener('click', function (e) {
+            var storyBtn = e.target.closest('.cab-story-item');
+            if (storyBtn) {
+                var title = (storyBtn.querySelector('.cab-story-title') || {}).textContent || '';
+                if (title) CABStore.markStoryViewed(title);
+            }
+        });
 
         var splash = document.getElementById('cabWelcomeSplash');
         if (splash && !sessionStorage.getItem('cab_welcomed')) {
@@ -631,6 +723,7 @@ $cabFooterMapSrc = $cabFooterMapEmbed !== ''
         };
     }
 
+    window.CABStore = CABStore;
     window.CABUI = {
         revealAll: revealAll,
         toast: showToast,

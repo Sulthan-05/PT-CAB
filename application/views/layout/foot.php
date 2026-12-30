@@ -134,6 +134,49 @@ document.addEventListener('DOMContentLoaded', function () {
 
         renderAdminTable();
     });
+
+    // Global Admin DOM Search (Topbar) + Live Image Upload Preview + State
+    const topSearch = document.querySelector('.top-bar .search-container input');
+    if (topSearch) {
+        topSearch.addEventListener('input', function () {
+            const q = this.value.trim().toLowerCase();
+            document.querySelectorAll('.sidebar-menu a').forEach(function (a) {
+                const txt = (a.textContent || '').toLowerCase();
+                a.style.opacity = (!q || txt.includes(q)) ? '1' : '0.35';
+            });
+            document.querySelectorAll('.main-content tbody tr').forEach(function (tr) {
+                const txt = (tr.textContent || '').toLowerCase();
+                tr.style.display = (!q || txt.includes(q)) ? '' : 'none';
+            });
+        });
+    }
+
+    document.querySelectorAll('.main-content input[type="file"]').forEach(function (input) {
+        input.addEventListener('change', function () {
+            const file = this.files && this.files[0];
+            if (!file || !file.type.startsWith('image/')) return;
+            let preview = this.parentElement.querySelector('.cab-live-preview');
+            if (!preview) {
+                preview = document.createElement('img');
+                preview.className = 'cab-live-preview';
+                preview.style.cssText = 'display:block;margin-top:10px;max-width:180px;max-height:140px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;box-shadow:0 4px 12px rgba(10,47,108,.08);';
+                this.parentElement.appendChild(preview);
+            }
+            preview.src = URL.createObjectURL(file);
+        });
+    });
+
+    window.CABAdminStore = {
+        get: function (k, fallback) {
+            try {
+                const v = localStorage.getItem('cab_admin_' + k);
+                return v !== null ? JSON.parse(v) : fallback;
+            } catch (e) { return fallback; }
+        },
+        set: function (k, val) {
+            try { localStorage.setItem('cab_admin_' + k, JSON.stringify(val)); } catch (e) {}
+        }
+    };
 });
 </script>
 

@@ -48,7 +48,7 @@ $aksi = $is_edit
     border-radius: 16px;
     padding: 28px;
     box-shadow: 0 8px 24px rgba(10,47,108,.05);
-    max-width: 860px;
+    width: 100%;
 }
 .anggota-form-label {
     display: block;
