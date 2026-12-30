@@ -126,16 +126,22 @@ $cabMapEmbed = !empty($footer['lokasi_map']) ? trim((string) $footer['lokasi_map
     }
 
     .cab-platform-icon {
-        width: 46px;
-        height: 46px;
+        width: 48px;
+        height: 48px;
         border-radius: 12px;
-        background: #0a2f6c;
-        color: #fbbf24;
-        display: inline-flex;
+        background: linear-gradient(135deg, #0a2f6c, #0d47a1);
+        color: #fbbf24 !important;
+        display: inline-flex !important;
         align-items: center;
         justify-content: center;
-        font-size: 20px;
+        font-size: 22px;
         flex-shrink: 0;
+        box-shadow: 0 6px 14px rgba(10, 47, 108, .18);
+    }
+
+    .cab-platform-icon i {
+        color: #fbbf24 !important;
+        line-height: 1;
     }
 
     .cab-platform-head strong {
@@ -145,7 +151,7 @@ $cabMapEmbed = !empty($footer['lokasi_map']) ? trim((string) $footer['lokasi_map
         font-weight: 800;
     }
 
-    .cab-platform-head span {
+    .cab-platform-head div > span {
         display: block;
         color: #0d47a1;
         font-size: 12px;
