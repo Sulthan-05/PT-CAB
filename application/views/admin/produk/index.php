@@ -1,108 +1,101 @@
 <?php include(APPPATH . 'views/layout/head.php'); ?>
-<!DOCTYPE html>
-<html lang="id">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="<?= base_url('application/views/style/admin_produk.css') ?>">
+<style>
+    .produk-content {
+        padding: 0 30px 30px;
+    }
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $title ?> - PT Citra Abadi Bermartabat</title>
+    /* HEADER HALAMAN PRODUK */
+    .produk-header {
+        color: #ffffff;
+        padding: 28px 35px;
+        border-radius: 16px;
+        margin-bottom: 24px;
+        box-shadow: 0 8px 24px rgba(10, 47, 108, 0.14);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
 
-    <!-- Bootstrap 5.3.3 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons 1.11.3 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <!-- Google Fonts: Plus Jakarta Sans -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    .produk-header h3 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0 0 6px 0;
+    }
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="<?= base_url('application/views/style/admin_produk.css') ?>">
-    <style>
-        /* HEADER HALAMAN PRODUK */
+    .produk-header p {
+        margin: 0;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.6;
+    }
+
+    .btn-tambah-produk {
+        background-color: #fbbf24;
+        color: #0a2f6c;
+        border: none;
+        padding: 11px 20px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+    }
+
+    .btn-tambah-produk:hover {
+        background-color: #fcd34d;
+        color: #0a2f6c;
+        transform: translateY(-1px);
+    }
+
+    .card-produk {
+        border-radius: 16px !important;
+        border: 1px solid #e2e8f0 !important;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(10, 47, 108, 0.05) !important;
+    }
+
+    .card-produk .img-wrapper {
+        height: 230px !important;
+        aspect-ratio: auto !important;
+        background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%) !important;
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .card-produk .img-wrapper img {
+        width: 100%;
+        height: 100%;
+        max-height: 202px;
+        object-fit: contain !important;
+        border-radius: 10px;
+    }
+
+    @media (max-width: 768px) {
+        .produk-content {
+            padding: 0 16px 24px;
+        }
         .produk-header {
-            background: linear-gradient(135deg, #1c3faa, #2a5298);
-            color: #ffffff;
-            padding: 30px 35px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 22px 20px;
         }
-
-        /* JUDUL HEADER */
-        .produk-header h3 {
-            font-size: 24px;
-            font-weight: 600;
-            color: #ffffff;
-            margin: 0 0 6px 0;
-        }
-
-        /* DESKRIPSI HEADER */
-        .produk-header p {
-            margin: 0;
-            font-size: 13px;
-            color: rgba(255, 255, 255, 0.85);
-            line-height: 1.6;
-        }
-
-        /* TOMBOL TAMBAH PRODUK */
         .btn-tambah-produk {
-            background-color: #f59e0b;
-            color: #1a202c;
-            border: none;
-            padding: 11px 20px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.2s ease;
+            width: 100%;
+            justify-content: center;
         }
+    }
+</style>
 
-        .btn-tambah-produk:hover {
-            background-color: #fbbf24;
-            color: #0b3b8c;
-            transform: translateY(-1px);
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-            .produk-header {
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 25px 22px;
-            }
-
-            .btn-tambah-produk {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .produk-header {
-                padding: 22px 18px;
-            }
-
-            .produk-header h3 {
-                font-size: 20px;
-            }
-
-            .produk-header p {
-                font-size: 12px;
-            }
-        }
-    </style>
-
-</head>
-
-<body class="bg-light">
-
-    <div class="container py-4">
+<div class="produk-content">
 
         <!-- HEADER -->
 
@@ -576,8 +569,4 @@
             }
         }, 3500);
     </script>
-
-</body>
-
-</html>
 <?php include(APPPATH . 'views/layout/foot.php'); ?>

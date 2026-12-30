@@ -1,124 +1,242 @@
-
 <style>
-/* HALAMAN ANGGOTA STRUKTUR */
 .anggota-content {
     padding: 0 30px 30px;
     color: #17345f;
 }
 .anggota-header {
-    background: linear-gradient(120deg, #0b3479, #164b9b);
     color: #fff;
     padding: 28px 35px;
     border-radius: 16px;
-    margin-bottom: 25px;
+    margin-bottom: 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    box-shadow: 0 5px 15px rgba(11,52,121,.12);
+    flex-wrap: wrap;
+    box-shadow: 0 8px 24px rgba(10,47,108,.14);
 }
 .anggota-header h1 {
     font-size: 24px;
     font-weight: 700;
-    margin: 0 0 7px;
+    margin: 0 0 6px;
+    color: #fff;
 }
 .anggota-header p {
     font-size: 13px;
-    color: #e1eaff;
+    color: rgba(255,255,255,.85);
     margin: 0;
 }
 .btn-tambah-anggota {
-    background: #ffa412;
-    color: #102e5c;
-    padding: 12px 19px;
-    border-radius: 9px;
+    background: #fbbf24;
+    color: #0a2f6c;
+    padding: 11px 20px;
+    border-radius: 10px;
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
     transition: .2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 .btn-tambah-anggota:hover {
-    background: #ffb52e;
-    color: #102e5c;
+    background: #fcd34d;
+    color: #0a2f6c;
     transform: translateY(-2px);
 }
-
-/* NOTIFIKASI */
 .anggota-alert {
     padding: 13px 17px;
-    border-radius: 9px;
+    border-radius: 10px;
     margin-bottom: 20px;
     font-size: 13px;
     font-weight: 500;
 }
-.anggota-alert.success {
-    background: #e9f9ef;
-    color: #168044;
-    border: 1px solid #bce8cb;
-}
-.anggota-alert.error {
-    background: #fff0f0;
-    color: #c52b35;
-    border: 1px solid #f3c5c5;
-}
+.anggota-alert.success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.anggota-alert.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 
-/* TOOLBAR */
 .anggota-toolbar {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 22px;
+    gap: 14px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 16px rgba(10,47,108,.04);
+}
+.anggota-tabs {
+    display: flex;
+    gap: 8px;
     flex-wrap: wrap;
 }
-.anggota-toolbar h2 {
-    font-size: 18px;
+.anggota-tab-btn {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 12px;
     font-weight: 700;
-    margin: 0;
-    color: #17345f;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all .2s ease;
 }
-.anggota-search {
-    height: 42px;
-    width: 230px;
-    border: 1px solid #dce5f1;
+.anggota-tab-btn.active {
+    background: #0a2f6c;
+    border-color: #0a2f6c;
+    color: #fff;
+}
+.anggota-filter-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.anggota-search,
+.anggota-select {
+    height: 40px;
+    border: 1px solid #cbd5e1;
     background: #fff;
-    border-radius: 9px;
+    border-radius: 10px;
     padding: 0 13px;
     outline: none;
-    color: #334b6e;
+    color: #1e293b;
     font-size: 12px;
 }
-.anggota-search:focus {
-    border-color: #2360b4;
-    box-shadow: 0 0 0 3px rgba(35,96,180,.09);
+.anggota-search { width: 220px; }
+.anggota-search:focus,
+.anggota-select:focus {
+    border-color: #0d47a1;
+    box-shadow: 0 0 0 3px rgba(13,71,161,.1);
 }
 
-/* GRID */
+/* BAGAN HIERARKI PREVIEW */
+.org-preview-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 28px 24px;
+    box-shadow: 0 8px 26px rgba(10,47,108,.05);
+    overflow-x: auto;
+}
+.org-level-section {
+    margin-bottom: 28px;
+    position: relative;
+}
+.org-level-section:last-child { margin-bottom: 0; }
+.org-level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #0a2f6c;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    border: 1px solid #bfdbfe;
+}
+.org-nodes-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+.org-node-card {
+    width: 245px;
+    background: #fff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(10,47,108,.06);
+    position: relative;
+    transition: transform .2s ease, border-color .2s ease;
+}
+.org-node-card.level-1 {
+    border-color: #fbbf24;
+    background: linear-gradient(180deg, #fffbeb 0%, #fff 45%);
+}
+.org-node-card:hover {
+    transform: translateY(-3px);
+    border-color: #0d47a1;
+}
+.org-node-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    object-fit: cover;
+    border: 3px solid #0a2f6c;
+    background: #f1f5f9;
+}
+.org-node-placeholder {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    background: #0a2f6c;
+    color: #fbbf24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+}
+.org-node-jabatan {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.org-node-card h4 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0a2f6c;
+}
+.org-node-meta {
+    font-size: 11px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+/* GRID DAFTAR KELOLA */
 .anggota-grid {
     display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 22px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
 }
 .anggota-card {
     background: #fff;
-    border: 1px solid #e7edf5;
-    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 4px 13px rgba(20,48,86,.045);
-    transition: transform .2s ease,box-shadow .2s ease;
+    box-shadow: 0 6px 20px rgba(10,47,108,.05);
     display: flex;
     flex-direction: column;
-    min-width: 0;
+    transition: transform .2s ease, box-shadow .2s ease;
 }
 .anggota-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 9px 22px rgba(20,48,86,.10);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(10,47,108,.10);
 }
 .anggota-image {
-    width: 100%;
     height: 210px;
-    background: #eaf0fa;
+    background: linear-gradient(135deg, #0a2f6c, #0d47a1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
     position: relative;
 }
@@ -126,224 +244,71 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-    transition: transform .3s ease;
+    object-position: top center;
 }
-.anggota-card:hover .anggota-image img {
-    transform: scale(1.04);
-}
-.anggota-image-empty {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #8094b2;
-    gap: 9px;
-    background: linear-gradient(135deg,#eaf1fc,#dce8f8);
-}
-.anggota-image-empty i {
-    font-size: 38px;
-}
-.anggota-image-empty span {
-    font-size: 11px;
-    font-weight: 600;
-}
-.anggota-urutan {
+.anggota-level-pill {
     position: absolute;
     top: 12px;
     left: 12px;
-    background: #ffa412;
-    color: #102e5c;
-    padding: 6px 10px;
-    border-radius: 7px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fbbf24;
+    color: #0a2f6c;
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 800;
 }
-
-/* ISI CARD */
-.anggota-card-body {
-    padding: 17px;
+.anggota-body {
+    padding: 18px 20px;
+    flex: 1;
     display: flex;
     flex-direction: column;
+}
+.anggota-body h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0a2f6c;
+    margin: 0 0 4px;
+}
+.anggota-role {
+    font-size: 12px;
+    font-weight: 700;
+    color: #b45309;
+    margin-bottom: 8px;
+}
+.anggota-info-row {
+    font-size: 11px;
+    color: #475569;
+    margin-bottom: 4px;
+}
+.anggota-desc {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 8px 0 14px;
     flex: 1;
 }
-.anggota-card-meta {
+.anggota-actions {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
     gap: 8px;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
-}
-.jabatan-label {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 10px;
-    font-weight: 700;
-    background: #e8efff;
-    color: #2456b2;
-}
-.anggota-card-title {
-    color: #17345f;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.45;
-    margin: 0 0 9px;
-    min-height: 23px;
-}
-.anggota-card-description {
-    font-size: 12px;
-    line-height: 1.7;
-    color: #75849a;
-    margin: 0 0 15px;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    min-height: 61px;
-}
-.anggota-card-detail {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: auto;
     padding-top: 12px;
-    border-top: 1px solid #edf1f6;
+    border-top: 1px solid #f1f5f9;
 }
-.anggota-detail-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #74849b;
-    font-size: 11px;
+@media (max-width: 992px) {
+    .anggota-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.anggota-detail-item i {
-    color: #285da9;
-    width: 14px;
-    text-align: center;
-}
-
-/* TOMBOL */
-.anggota-card-actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 15px;
-}
-.btn-anggota-card {
-    flex: 1;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 6px;
-    padding: 9px 10px;
-    border-radius: 8px;
-    font-size: 11px;
-    font-weight: 700;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    transition: .2s;
-}
-.btn-anggota-edit {
-    background: #e8f0ff;
-    color: #1750a0;
-}
-.btn-anggota-edit:hover {
-    background: #1750a0;
-    color: #fff;
-}
-.btn-anggota-delete {
-    background: #fff0f0;
-    color: #d33a42;
-}
-.btn-anggota-delete:hover {
-    background: #d33a42;
-    color: #fff;
-}
-
-/* DATA KOSONG */
-.anggota-empty {
-    grid-column: 1/-1;
-    background: #fff;
-    border: 1px dashed #cbd8e9;
-    border-radius: 14px;
-    text-align: center;
-    padding: 55px 20px;
-}
-.anggota-empty i {
-    font-size: 43px;
-    color: #b8c7db;
-    margin-bottom: 14px;
-}
-.anggota-empty h3 {
-    color: #345274;
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 7px;
-}
-.anggota-empty p {
-    color: #8796aa;
-    font-size: 12px;
-    margin: 0;
-}
-.anggota-card.hidden {
-    display: none;
-}
-
-/* RESPONSIVE */
-@media(max-width:1100px) {
-    .anggota-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-    }
-}
-@media(max-width:768px) {
-    .anggota-content {
-        padding: 0 20px 25px;
-    }
-    .anggota-header {
-        padding: 23px 20px;
-        align-items: flex-start;
-        flex-direction: column;
-    }
-    .btn-tambah-anggota {
-        width: 100%;
-        text-align: center;
-    }
-    .anggota-toolbar {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-    .anggota-search {
-        width: 100%;
-    }
-}
-@media(max-width:560px) {
-    .anggota-grid {
-        grid-template-columns: 1fr;
-    }
-    .anggota-image {
-        height: 205px;
-    }
-    .anggota-header h1 {
-        font-size: 21px;
-    }
-    .anggota-content {
-        padding: 0 15px 20px;
-    }
+@media (max-width: 768px) {
+    .anggota-content { padding: 0 16px 24px; }
+    .anggota-header { padding: 22px 20px; }
+    .anggota-grid { grid-template-columns: 1fr; }
+    .anggota-search { width: 100%; }
 }
 </style>
 
 <div class="anggota-content">
-
-    <!-- HEADER -->
     <div class="anggota-header">
         <div>
-            <h1>Jajaran Anggota Struktur</h1>
-            <p>Kelola susunan anggota dan jabatan struktur PT Citra Abadi Bermartabat.</p>
+            <h1>Jajaran Struktur Organisasi</h1>
+            <p>Kelola susunan pimpinan, divisi, dan hubungan atasan–bawahan beserta pratinjau bagan yang tampil di website.</p>
         </div>
         <a href="<?= base_url('admin/anggota_struktur/tambah') ?>" class="btn-tambah-anggota">
             <i class="fa-solid fa-plus"></i>
@@ -351,140 +316,190 @@
         </a>
     </div>
 
-    <!-- NOTIFIKASI -->
-    <?php if ($this->session->flashdata('success')): ?>
-        <div class="anggota-alert success">
-            <i class="fa-solid fa-circle-check"></i>
-            <?= $this->session->flashdata('success') ?>
+    <?php if ($this->session->flashdata('success')) : ?>
+        <div id="alertMessage" class="anggota-alert success">
+            <?= html_escape($this->session->flashdata('success')) ?>
+        </div>
+    <?php endif; ?>
+    <?php if ($this->session->flashdata('error')) : ?>
+        <div id="alertMessage" class="anggota-alert error">
+            <?= html_escape($this->session->flashdata('error')) ?>
         </div>
     <?php endif; ?>
 
-    <?php if ($this->session->flashdata('error')): ?>
-        <div class="anggota-alert error">
-            <i class="fa-solid fa-circle-exclamation"></i>
-            <?= $this->session->flashdata('error') ?>
-        </div>
-    <?php endif; ?>
-
-    <!-- TOOLBAR -->
     <div class="anggota-toolbar">
-        <h2>Daftar Anggota Struktur</h2>
-        <input type="text" id="cariAnggota" class="anggota-search" placeholder="Cari nama atau jabatan...">
+        <div class="anggota-tabs">
+            <button type="button" class="anggota-tab-btn active" data-tab="bagan">
+                <i class="fa-solid fa-sitemap"></i> Bagan Hierarki (Preview)
+            </button>
+            <button type="button" class="anggota-tab-btn" data-tab="daftar">
+                <i class="fa-solid fa-address-card"></i> Daftar &amp; Kelola (<?= count($anggota) ?>)
+            </button>
+        </div>
+
+        <div class="anggota-filter-group">
+            <select id="filterDivisi" class="anggota-select">
+                <option value="">Semua Divisi</option>
+                <?php foreach ($divisi_list as $div) : ?>
+                    <option value="<?= html_escape($div) ?>"><?= html_escape($div) ?></option>
+                <?php endforeach; ?>
+            </select>
+            <input type="text" id="searchAnggota" class="anggota-search" placeholder="Cari nama atau jabatan...">
+        </div>
     </div>
 
-    <!-- GRID -->
-    <div class="anggota-grid" id="anggotaGrid">
+    <!-- TAB 1: PREVIEW BAGAN HIERARKI -->
+    <div id="tabBagan" class="org-preview-card">
+        <?php if (!empty($anggota)) : ?>
+            <?php
+            $byLevel = [1 => [], 2 => [], 3 => []];
+            foreach ($anggota as $item) {
+                $lvl = (int) ($item->level ?? 1);
+                if (!isset($byLevel[$lvl])) $lvl = 1;
+                $byLevel[$lvl][] = $item;
+            }
+            $levelTitles = [
+                1 => 'Level 1 — Pimpinan Utama / Direksi',
+                2 => 'Level 2 — Manajer / Kepala Divisi',
+                3 => 'Level 3 — Koordinator / Tim Operasional'
+            ];
+            ?>
+            <?php foreach ($byLevel as $lvl => $rows) : if (empty($rows)) continue; ?>
+                <div class="org-level-section">
+                    <span class="org-level-badge">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <?= html_escape($levelTitles[$lvl]) ?>
+                    </span>
+                    <div class="org-nodes-row">
+                        <?php foreach ($rows as $person) : ?>
+                            <div class="org-node-card level-<?= $lvl ?>"
+                                 data-search="<?= html_escape(strtolower($person->nama . ' ' . $person->jabatan . ' ' . ($person->divisi ?? ''))) ?>"
+                                 data-divisi="<?= html_escape($person->divisi ?? '') ?>">
+                                <?php if (!empty($person->foto)) : ?>
+                                    <img src="<?= base_url('assets/uploads/anggota_struktur/' . $person->foto) ?>"
+                                         alt="<?= html_escape($person->nama) ?>"
+                                         class="org-node-avatar">
+                                <?php else : ?>
+                                    <div class="org-node-placeholder">
+                                        <i class="fa-solid fa-user-tie"></i>
+                                    </div>
+                                <?php endif; ?>
 
-        <?php if (!empty($anggota)): ?>
-
-            <?php foreach ($anggota as $a): ?>
-
-                <article class="anggota-card"
-                    data-nama="<?= html_escape(strtolower($a->nama)) ?>"
-                    data-jabatan="<?= html_escape(strtolower($a->jabatan)) ?>">
-
-                    <div class="anggota-image">
-                        <?php if (!empty($a->foto) && file_exists(FCPATH . 'assets/uploads/anggota_struktur/' . $a->foto)): ?>
-                            <img src="<?= base_url('assets/uploads/anggota_struktur/' . rawurlencode($a->foto)) ?>" alt="<?= html_escape($a->nama) ?>">
-                        <?php else: ?>
-                            <div class="anggota-image-empty">
-                                <i class="fa-solid fa-user-tie"></i>
-                                <span>Belum ada foto</span>
+                                <span class="org-node-jabatan"><?= html_escape($person->jabatan) ?></span>
+                                <h4><?= html_escape($person->nama) ?></h4>
+                                <div class="org-node-meta">
+                                    <?= !empty($person->divisi) ? html_escape($person->divisi) : 'Direksi' ?>
+                                    <?php if (!empty($person->nama_atasan)) : ?>
+                                        <br><small>Di bawah: <strong><?= html_escape($person->nama_atasan) ?></strong></small>
+                                    <?php endif; ?>
+                                </div>
+                                <div class="d-flex justify-content-center gap-1">
+                                    <a href="<?= base_url('admin/anggota_struktur/edit/' . $person->id_anggota) ?>"
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="fa-solid fa-pen"></i> Edit
+                                    </a>
+                                    <a href="<?= base_url('admin/anggota_struktur/hapus/' . $person->id_anggota) ?>"
+                                       class="btn btn-sm btn-outline-danger"
+                                       onclick="return confirm('Hapus anggota ini dari struktur?')">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </a>
+                                </div>
                             </div>
-                        <?php endif; ?>
-
-                        <span class="anggota-urutan">
-                            Urutan <?= (int) $a->urutan ?>
-                        </span>
+                        <?php endforeach; ?>
                     </div>
-
-                    <div class="anggota-card-body">
-
-                        <div class="anggota-card-meta">
-                            <span class="jabatan-label">
-                                <?= html_escape($a->jabatan) ?>
-                            </span>
-                        </div>
-
-                        <h3 class="anggota-card-title">
-                            <?= html_escape($a->nama) ?>
-                        </h3>
-
-                        <p class="anggota-card-description">
-                            <?= !empty($a->deskripsi)
-                                ? html_escape($a->deskripsi)
-                                : 'Belum ada deskripsi anggota.' ?>
-                        </p>
-
-                        <div class="anggota-card-detail">
-                            <div class="anggota-detail-item">
-                                <i class="fa-solid fa-briefcase"></i>
-                                <span><?= html_escape($a->jabatan) ?></span>
-                            </div>
-                            <div class="anggota-detail-item">
-                                <i class="fa-solid fa-sort-numeric-down"></i>
-                                <span>Urutan tampil: <?= (int) $a->urutan ?></span>
-                            </div>
-                        </div>
-
-                        <div class="anggota-card-actions">
-                            <a href="<?= base_url('admin/anggota_struktur/edit/' . $a->id_anggota) ?>" class="btn-anggota-card btn-anggota-edit">
-                                <i class="fa-solid fa-pen"></i> Edit
-                            </a>
-                            <a href="<?= base_url('admin/anggota_struktur/hapus/' . $a->id_anggota) ?>"
-                               class="btn-anggota-card btn-anggota-delete"
-                               onclick="return confirm('Apakah kamu yakin ingin menghapus anggota ini?')">
-                                <i class="fa-solid fa-trash"></i> Hapus
-                            </a>
-                        </div>
-
-                    </div>
-                </article>
-
+                </div>
             <?php endforeach; ?>
-
-        <?php else: ?>
-
-            <div class="anggota-empty">
-                <i class="fa-solid fa-users"></i>
-                <h3>Belum Ada Anggota Struktur</h3>
-                <p>Silakan tambahkan anggota struktur perusahaan melalui tombol Tambah Anggota.</p>
+        <?php else : ?>
+            <div class="text-center py-5 text-muted">
+                Belum ada anggota struktur. Klik <strong>Tambah Anggota</strong> untuk mulai menyusun bagan.
             </div>
-
         <?php endif; ?>
-
     </div>
 
-    <div id="hasilAnggotaKosong" class="anggota-empty" style="display:none;margin-top:20px;">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <h3>Anggota Tidak Ditemukan</h3>
-        <p>Coba gunakan kata kunci pencarian yang berbeda.</p>
-    </div>
+    <!-- TAB 2: DAFTAR & KELOLA -->
+    <div id="tabDaftar" style="display:none;">
+        <?php if (!empty($anggota)) : ?>
+            <div class="anggota-grid">
+                <?php foreach ($anggota as $person) : ?>
+                    <article class="anggota-card"
+                             data-search="<?= html_escape(strtolower($person->nama . ' ' . $person->jabatan . ' ' . ($person->divisi ?? ''))) ?>"
+                             data-divisi="<?= html_escape($person->divisi ?? '') ?>">
+                        <div class="anggota-image">
+                            <?php if (!empty($person->foto)) : ?>
+                                <img src="<?= base_url('assets/uploads/anggota_struktur/' . $person->foto) ?>"
+                                     alt="<?= html_escape($person->nama) ?>">
+                            <?php else : ?>
+                                <i class="fa-solid fa-user-tie" style="font-size:48px;color:#fbbf24;"></i>
+                            <?php endif; ?>
+                            <span class="anggota-level-pill">Level <?= (int) ($person->level ?? 1) ?> • Urutan <?= (int) $person->urutan ?></span>
+                        </div>
 
+                        <div class="anggota-body">
+                            <h3><?= html_escape($person->nama) ?></h3>
+                            <div class="anggota-role"><?= html_escape($person->jabatan) ?></div>
+                            <div class="anggota-info-row">
+                                <i class="fa-solid fa-building-user me-1 text-primary"></i>
+                                Divisi: <strong><?= html_escape($person->divisi ?: 'Direksi') ?></strong>
+                            </div>
+                            <?php if (!empty($person->nama_atasan)) : ?>
+                                <div class="anggota-info-row">
+                                    <i class="fa-solid fa-arrow-turn-up me-1 text-warning"></i>
+                                    Atasan: <strong><?= html_escape($person->nama_atasan) ?></strong>
+                                </div>
+                            <?php endif; ?>
+                            <?php if (!empty($person->deskripsi)) : ?>
+                                <p class="anggota-desc"><?= html_escape($person->deskripsi) ?></p>
+                            <?php else : ?>
+                                <div style="flex:1;"></div>
+                            <?php endif; ?>
+
+                            <div class="anggota-actions">
+                                <a href="<?= base_url('admin/anggota_struktur/edit/' . $person->id_anggota) ?>"
+                                   class="btn btn-sm btn-outline-primary flex-fill">
+                                    <i class="fa-solid fa-pen me-1"></i> Edit
+                                </a>
+                                <a href="<?= base_url('admin/anggota_struktur/hapus/' . $person->id_anggota) ?>"
+                                   class="btn btn-sm btn-outline-danger"
+                                   onclick="return confirm('Hapus anggota ini?')">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+    </div>
 </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    const pencarian = document.getElementById('cariAnggota');
-    const kartu = document.querySelectorAll('.anggota-card');
-    const hasilKosong = document.getElementById('hasilAnggotaKosong');
+    const tabBtns = document.querySelectorAll('.anggota-tab-btn');
+    const tabBagan = document.getElementById('tabBagan');
+    const tabDaftar = document.getElementById('tabDaftar');
+    const searchInput = document.getElementById('searchAnggota');
+    const filterDivisi = document.getElementById('filterDivisi');
 
-    pencarian.addEventListener('input', function () {
-        const kataKunci = this.value.toLowerCase().trim();
-        let jumlahTampil = 0;
-
-        kartu.forEach(function (item) {
-            const nama = item.dataset.nama || '';
-            const jabatan = item.dataset.jabatan || '';
-            const cocok = nama.includes(kataKunci) || jabatan.includes(kataKunci);
-
-            item.classList.toggle('hidden', !cocok);
-
-            if (cocok) jumlahTampil++;
+    tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const target = this.getAttribute('data-tab');
+            tabBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+            if (tabBagan) tabBagan.style.display = target === 'bagan' ? 'block' : 'none';
+            if (tabDaftar) tabDaftar.style.display = target === 'daftar' ? 'block' : 'none';
         });
-
-        hasilKosong.style.display =
-            (kartu.length > 0 && jumlahTampil === 0) ? 'block' : 'none';
     });
+
+    function applyFilter() {
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        const div = filterDivisi ? filterDivisi.value : '';
+        document.querySelectorAll('.org-node-card, .anggota-card').forEach(function (card) {
+            const matchQ = !q || (card.getAttribute('data-search') || '').includes(q);
+            const matchDiv = !div || card.getAttribute('data-divisi') === div;
+            card.style.display = (matchQ && matchDiv) ? '' : 'none';
+        });
+    }
+
+    if (searchInput) searchInput.addEventListener('input', applyFilter);
+    if (filterDivisi) filterDivisi.addEventListener('change', applyFilter);
 });
 </script>

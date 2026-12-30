@@ -29,9 +29,13 @@ class Struktur extends CI_Controller
             ->row_array();
 
         $data['anggota'] = $this->db
-            ->order_by('urutan', 'ASC')
-            ->order_by('id_anggota', 'ASC')
-            ->get('anggota_struktur')
+            ->select('a.*, p.nama AS nama_atasan, p.jabatan AS jabatan_atasan')
+            ->from('anggota_struktur a')
+            ->join('anggota_struktur p', 'p.id_anggota = a.id_atasan', 'left')
+            ->order_by('a.level', 'ASC')
+            ->order_by('a.urutan', 'ASC')
+            ->order_by('a.id_anggota', 'ASC')
+            ->get()
             ->result_array();
 
         $data['footer'] = $this->db

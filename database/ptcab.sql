@@ -31,6 +31,9 @@ CREATE TABLE `anggota_struktur` (
   `id_anggota` int NOT NULL,
   `nama` varchar(100) NOT NULL,
   `jabatan` varchar(100) NOT NULL,
+  `id_atasan` int DEFAULT NULL,
+  `divisi` varchar(100) DEFAULT NULL,
+  `level` tinyint NOT NULL DEFAULT '1',
   `foto` varchar(255) DEFAULT NULL,
   `deskripsi` text,
   `urutan` int DEFAULT '0'
@@ -40,8 +43,8 @@ CREATE TABLE `anggota_struktur` (
 -- Dumping data for table `anggota_struktur`
 --
 
-INSERT INTO `anggota_struktur` (`id_anggota`, `nama`, `jabatan`, `foto`, `deskripsi`, `urutan`) VALUES
-(1, 'Cahyo', 'Direktur Utama', 'e28174ae05343fda0057fdb1f7899810.jpg', 'Menempuh pendidikan S.S juga telah menyelami bidangpenggeloaan pangan yang menjamin pengaruh pesat.', 0);
+INSERT INTO `anggota_struktur` (`id_anggota`, `nama`, `jabatan`, `id_atasan`, `divisi`, `level`, `foto`, `deskripsi`, `urutan`) VALUES
+(1, 'Cahyo', 'Direktur Utama', NULL, 'Direksi', 1, 'e28174ae05343fda0057fdb1f7899810.jpg', 'Menempuh pendidikan S.S juga telah menyelami bidangpenggeloaan pangan yang menjamin pengaruh pesat.', 0);
 
 -- --------------------------------------------------------
 

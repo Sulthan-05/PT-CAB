@@ -15,6 +15,21 @@ $cabAnggotaFoto = function ($path) {
 $cabNamaPerusahaan = !empty($profil['nama_perusahaan'])
     ? $profil['nama_perusahaan']
     : 'PT Citra Abadi Bermartabat';
+
+$byLevel = [1 => [], 2 => [], 3 => []];
+$divisiSet = [];
+if (!empty($anggota)) {
+    foreach ($anggota as $row) {
+        $lvl = (int) ($row['level'] ?? 1);
+        if (!isset($byLevel[$lvl])) $lvl = 1;
+        $byLevel[$lvl][] = $row;
+        $div = trim((string) ($row['divisi'] ?? ''));
+        if ($div !== '') {
+            $divisiSet[$div] = true;
+        }
+    }
+}
+$divisiList = array_keys($divisiSet);
 ?>
 
 <style>
@@ -35,10 +50,7 @@ $cabNamaPerusahaan = !empty($profil['nama_perusahaan'])
         background-repeat: repeat;
     }
 
-    .cab-struktur-hero {
-        padding: 76px 24px 82px;
-    }
-
+    .cab-struktur-hero { padding: 76px 24px 82px; }
     .cab-struktur-hero::after {
         content: "";
         position: absolute;
@@ -65,14 +77,7 @@ $cabNamaPerusahaan = !empty($profil['nama_perusahaan'])
         letter-spacing: 2px;
         text-transform: uppercase;
     }
-
-    .cab-struktur-eyebrow::before {
-        content: "";
-        width: 28px;
-        height: 2px;
-        background: #fbbf24;
-    }
-
+    .cab-struktur-eyebrow::before { content: ""; width: 28px; height: 2px; background: #fbbf24; }
     .cab-struktur-hero h1 {
         max-width: 760px;
         margin: 0 0 16px;
@@ -82,51 +87,174 @@ $cabNamaPerusahaan = !empty($profil['nama_perusahaan'])
         line-height: 1.15;
         letter-spacing: -1px;
     }
-
     .cab-struktur-hero p {
         max-width: 680px;
         margin: 0;
-        color: rgba(255,255,255,.84);
+        color: rgba(255,255,255,.86);
         font-size: 14px;
         line-height: 1.85;
     }
 
-    .cab-struktur-heading {
-        text-align: center;
-        margin: 52px 0 36px;
+    .cab-struktur-toolbar {
+        margin: -32px auto 38px;
+        padding: 16px 22px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        box-shadow: 0 12px 32px rgba(10,47,108,.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 2;
+    }
+    .cab-view-tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .cab-view-tab {
+        padding: 9px 16px;
+        border-radius: 999px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        transition: all .2s ease;
+    }
+    .cab-view-tab.active {
+        background: #0a2f6c;
+        border-color: #0a2f6c;
+        color: #fff;
     }
 
-    .cab-struktur-heading span {
-        display: inline-block;
-        margin-bottom: 10px;
-        color: #d99a0b;
+    /* BAGAN ORGANISASI */
+    .cab-org-chart {
+        background: rgba(255,255,255,.94);
+        border: 1px solid #e2e8f0;
+        border-radius: 22px;
+        padding: 36px 26px;
+        box-shadow: 0 12px 34px rgba(10,47,108,.06);
+    }
+    .cab-org-tier {
+        position: relative;
+        padding-bottom: 34px;
+        margin-bottom: 30px;
+    }
+    .cab-org-tier:last-child {
+        padding-bottom: 0;
+        margin-bottom: 0;
+    }
+    .cab-org-tier:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 2px;
+        height: 30px;
+        background: linear-gradient(180deg, #0d47a1, #fbbf24);
+        transform: translateX(-50%);
+    }
+    .cab-tier-label {
+        display: table;
+        margin: 0 auto 20px;
+        padding: 6px 16px;
+        border-radius: 999px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        color: #0a2f6c;
         font-size: 11px;
         font-weight: 800;
-        letter-spacing: 1.5px;
         text-transform: uppercase;
+        letter-spacing: 1px;
     }
-
-    .cab-struktur-heading h2 {
-        margin: 0;
+    .cab-org-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 22px;
+    }
+    .cab-org-node {
+        width: 270px;
+        background: #fff;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 22px 18px 20px;
+        text-align: center;
+        box-shadow: 0 10px 26px rgba(10,47,108,.06);
+        cursor: pointer;
+        transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .cab-org-node.tier-1 {
+        border-color: #fbbf24;
+        background: linear-gradient(180deg, #fffbeb 0%, #fff 40%);
+        width: 300px;
+    }
+    .cab-org-node:hover {
+        transform: translateY(-4px);
+        border-color: #0d47a1;
+        box-shadow: 0 18px 38px rgba(10,47,108,.12);
+    }
+    .cab-org-avatar {
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        margin: 0 auto 12px;
+        overflow: hidden;
+        border: 3px solid #0a2f6c;
+        background: linear-gradient(135deg, #0a2f6c, #0d47a1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fcd34d;
+        font-size: 32px;
+    }
+    .cab-org-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+    }
+    .cab-org-role {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: #fef3c7;
+        color: #92400e;
+        font-size: 11px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+    .cab-org-node h3 {
+        margin: 0 0 6px;
         color: #0a2f6c;
-        font-size: clamp(24px, 3vw, 32px);
+        font-size: 18px;
         font-weight: 800;
     }
-
-    .cab-struktur-line {
-        width: 55px;
-        height: 4px;
-        margin: 16px auto 0;
-        border-radius: 5px;
-        background: #fbbf24;
+    .cab-org-divisi {
+        font-size: 11px;
+        font-weight: 700;
+        color: #0d47a1;
+        margin-bottom: 6px;
+    }
+    .cab-org-parent {
+        font-size: 11px;
+        color: #64748b;
     }
 
+    /* GRID DAFTAR PENGURUS */
     .cab-struktur-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
         gap: 28px;
     }
-
     .cab-member-card {
         background: #fff;
         border: 1px solid #e2e8f0;
@@ -136,24 +264,22 @@ $cabNamaPerusahaan = !empty($profil['nama_perusahaan'])
         transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
         display: flex;
         flex-direction: column;
+        cursor: pointer;
     }
-
     .cab-member-card:hover {
         transform: translateY(-5px);
         border-color: #f4d994;
         box-shadow: 0 20px 42px rgba(10,47,108,.11);
     }
-
     .cab-member-photo {
         position: relative;
-        height: 300px;
+        height: 290px;
         background: linear-gradient(135deg, #0a2f6c, #0d47a1);
         overflow: hidden;
         display: flex;
         align-items: center;
         justify-content: center;
     }
-
     .cab-member-photo img {
         width: 100%;
         height: 100%;
@@ -161,7 +287,6 @@ $cabNamaPerusahaan = !empty($profil['nama_perusahaan'])
         object-position: top center;
         display: block;
     }
-
     .cab-member-placeholder {
         width: 96px;
         height: 96px;
@@ -174,40 +299,25 @@ $cabNamaPerusahaan = !empty($profil['nama_perusahaan'])
         color: #fcd34d;
         font-size: 38px;
     }
-
     .cab-member-body {
         padding: 24px 24px 26px;
         flex: 1;
         display: flex;
         flex-direction: column;
     }
-
     .cab-member-role {
         display: inline-block;
         align-self: flex-start;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         padding: 5px 12px;
         border-radius: 999px;
         background: #fef3c7;
         color: #92400e;
         font-size: 11px;
         font-weight: 800;
-        letter-spacing: .3px;
     }
-
-    .cab-member-body h3 {
-        margin: 0 0 10px;
-        color: #0a2f6c;
-        font-size: 20px;
-        font-weight: 800;
-    }
-
-    .cab-member-body p {
-        margin: 0;
-        color: #64748b;
-        font-size: 13px;
-        line-height: 1.75;
-    }
+    .cab-member-body h3 { margin: 0 0 8px; color: #0a2f6c; font-size: 20px; font-weight: 800; }
+    .cab-member-body p { margin: 0; color: #64748b; font-size: 13px; line-height: 1.75; }
 
     .cab-cta-banner {
         margin-top: 60px;
@@ -220,98 +330,25 @@ $cabNamaPerusahaan = !empty($profil['nama_perusahaan'])
         flex-wrap: wrap;
         border-bottom: 5px solid #fbbf24;
     }
-
-    .cab-cta-banner h3 {
-        margin: 0 0 8px;
-        color: #fff;
-        font-size: 24px;
-        font-weight: 800;
-    }
-
-    .cab-cta-banner p {
-        margin: 0;
-        max-width: 620px;
-        color: rgba(255,255,255,.84);
-        font-size: 13px;
-        line-height: 1.75;
-    }
-
-    .cab-cta-actions {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-    }
-
+    .cab-cta-banner h3 { margin: 0 0 8px; color: #fff; font-size: 24px; font-weight: 800; }
+    .cab-cta-banner p { margin: 0; max-width: 620px; color: rgba(255,255,255,.84); font-size: 13px; line-height: 1.75; }
+    .cab-cta-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .cab-cta-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 13px 22px;
-        border-radius: 10px;
-        background: #fbbf24;
-        color: #0a2f6c;
-        font-size: 13px;
-        font-weight: 800;
-        text-decoration: none;
+        display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px;
+        border-radius: 10px; background: #fbbf24; color: #0a2f6c; font-size: 13px; font-weight: 800; text-decoration: none;
     }
-
     .cab-cta-btn-outline {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 12px 20px;
-        border-radius: 10px;
-        border: 1px solid rgba(255,255,255,.4);
-        color: #fff;
-        font-size: 13px;
-        font-weight: 700;
-        text-decoration: none;
-    }
-
-    .cab-empty-state {
-        padding: 64px 24px;
-        text-align: center;
-        background: #fff;
-        border: 1px dashed #cbd5e1;
-        border-radius: 18px;
-    }
-
-    .cab-empty-state i {
-        font-size: 42px;
-        color: #94a3b8;
-        margin-bottom: 14px;
-    }
-
-    .cab-empty-state h3 {
-        margin: 0 0 8px;
-        color: #0a2f6c;
-        font-size: 18px;
-        font-weight: 800;
-    }
-
-    .cab-empty-state p {
-        margin: 0;
-        color: #64748b;
-        font-size: 13px;
+        display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px;
+        border-radius: 10px; border: 1px solid rgba(255,255,255,.4); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none;
     }
 
     @media (max-width: 768px) {
-        .cab-struktur-container {
-            width: calc(100% - 32px);
-        }
-
-        .cab-struktur-hero {
-            padding: 58px 0 70px;
-        }
-
-        .cab-struktur-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .cab-cta-banner {
-            padding: 28px 24px;
-        }
+        .cab-struktur-container { width: calc(100% - 32px); }
+        .cab-struktur-hero { padding: 58px 0 70px; }
+        .cab-org-chart { padding: 24px 16px; }
+        .cab-org-node, .cab-org-node.tier-1 { width: 100%; }
+        .cab-struktur-grid { grid-template-columns: 1fr; }
+        .cab-cta-banner { padding: 28px 24px; }
     }
 </style>
 
@@ -328,54 +365,121 @@ $cabNamaPerusahaan = !empty($profil['nama_perusahaan'])
     </section>
 
     <div class="cab-struktur-container">
-        <div class="cab-struktur-heading" data-reveal>
-            <span>Tim Pimpinan</span>
-            <h2>Struktur Pengurus <?= html_escape($cabNamaPerusahaan) ?></h2>
-            <div class="cab-struktur-line"></div>
+        <div class="cab-struktur-toolbar" data-reveal>
+            <div class="cab-view-tabs">
+                <button type="button" class="cab-view-tab active" data-view="bagan">
+                    <i class="fa-solid fa-sitemap"></i> Bagan Organisasi
+                </button>
+                <button type="button" class="cab-view-tab" data-view="daftar">
+                    <i class="fa-solid fa-id-card"></i> Daftar Pengurus
+                </button>
+            </div>
+
+            <?php if (!empty($divisiList)) : ?>
+                <select id="cabPublicDivisiFilter"
+                        style="height:40px;padding:0 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0a2f6c;font-size:12px;font-weight:700;outline:none;">
+                    <option value="">Semua Divisi</option>
+                    <?php foreach ($divisiList as $div) : ?>
+                        <option value="<?= html_escape($div) ?>"><?= html_escape($div) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            <?php endif; ?>
         </div>
 
         <?php if (!empty($anggota)) : ?>
-            <div class="cab-struktur-grid" id="cabStrukturGrid">
-                <?php foreach ($anggota as $idx => $person) :
-                    $fotoUrl = $cabAnggotaFoto($person['foto'] ?? '');
+            <!-- VIEW 1: BAGAN ORGANISASI -->
+            <section id="cabViewBagan" class="cab-org-chart" data-reveal>
+                <?php
+                $tierLabels = [
+                    1 => 'Pimpinan Utama / Direksi',
+                    2 => 'Manajer & Kepala Divisi',
+                    3 => 'Koordinator & Tim Operasional'
+                ];
+                foreach ($byLevel as $lvl => $rows) :
+                    if (empty($rows)) continue;
                 ?>
-                    <article class="cab-member-card"
-                             style="cursor:pointer;"
-                             data-reveal
-                             data-delay="<?= min($idx * 70, 350) ?>"
-                             data-nama="<?= html_escape($person['nama']) ?>"
-                             data-jabatan="<?= html_escape($person['jabatan']) ?>"
-                             data-foto="<?= html_escape($fotoUrl) ?>"
-                             data-desc="<?= html_escape($person['deskripsi'] ?? '') ?>">
-                        <div class="cab-member-photo">
-                            <?php if ($fotoUrl !== '') : ?>
-                                <img src="<?= html_escape($fotoUrl) ?>"
-                                     alt="<?= html_escape($person['nama']) ?>"
-                                     loading="lazy">
-                            <?php else : ?>
-                                <div class="cab-member-placeholder">
-                                    <i class="fa-solid fa-user-tie"></i>
-                                </div>
-                            <?php endif; ?>
+                    <div class="cab-org-tier">
+                        <span class="cab-tier-label"><?= html_escape($tierLabels[$lvl]) ?></span>
+                        <div class="cab-org-row">
+                            <?php foreach ($rows as $person) :
+                                $fotoUrl = $cabAnggotaFoto($person['foto'] ?? '');
+                            ?>
+                                <article class="cab-org-node tier-<?= $lvl ?> cab-struktur-clickable"
+                                         data-nama="<?= html_escape($person['nama']) ?>"
+                                         data-jabatan="<?= html_escape($person['jabatan']) ?>"
+                                         data-divisi="<?= html_escape($person['divisi'] ?? 'Direksi') ?>"
+                                         data-atasan="<?= html_escape($person['nama_atasan'] ?? '') ?>"
+                                         data-foto="<?= html_escape($fotoUrl) ?>"
+                                         data-desc="<?= html_escape($person['deskripsi'] ?? '') ?>">
+                                    <div class="cab-org-avatar">
+                                        <?php if ($fotoUrl !== '') : ?>
+                                            <img src="<?= html_escape($fotoUrl) ?>" alt="<?= html_escape($person['nama']) ?>" loading="lazy">
+                                        <?php else : ?>
+                                            <i class="fa-solid fa-user-tie"></i>
+                                        <?php endif; ?>
+                                    </div>
+                                    <span class="cab-org-role"><?= html_escape($person['jabatan']) ?></span>
+                                    <h3><?= html_escape($person['nama']) ?></h3>
+                                    <?php if (!empty($person['divisi'])) : ?>
+                                        <div class="cab-org-divisi"><?= html_escape($person['divisi']) ?></div>
+                                    <?php endif; ?>
+                                    <?php if (!empty($person['nama_atasan'])) : ?>
+                                        <div class="cab-org-parent">
+                                            Melapor ke: <strong><?= html_escape($person['nama_atasan']) ?></strong>
+                                        </div>
+                                    <?php endif; ?>
+                                </article>
+                            <?php endforeach; ?>
                         </div>
-
-                        <div class="cab-member-body">
-                            <span class="cab-member-role">
-                                <?= html_escape($person['jabatan']) ?>
-                            </span>
-                            <h3><?= html_escape($person['nama']) ?></h3>
-                            <?php if (!empty($person['deskripsi'])) : ?>
-                                <p><?= nl2br(html_escape($person['deskripsi'])) ?></p>
-                            <?php endif; ?>
-                        </div>
-                    </article>
+                    </div>
                 <?php endforeach; ?>
-            </div>
+            </section>
+
+            <!-- VIEW 2: DAFTAR PENGURUS -->
+            <section id="cabViewDaftar" style="display:none;">
+                <div class="cab-struktur-grid" id="cabStrukturGrid">
+                    <?php foreach ($anggota as $idx => $person) :
+                        $fotoUrl = $cabAnggotaFoto($person['foto'] ?? '');
+                    ?>
+                        <article class="cab-member-card cab-struktur-clickable"
+                                 data-nama="<?= html_escape($person['nama']) ?>"
+                                 data-jabatan="<?= html_escape($person['jabatan']) ?>"
+                                 data-divisi="<?= html_escape($person['divisi'] ?? 'Direksi') ?>"
+                                 data-atasan="<?= html_escape($person['nama_atasan'] ?? '') ?>"
+                                 data-foto="<?= html_escape($fotoUrl) ?>"
+                                 data-desc="<?= html_escape($person['deskripsi'] ?? '') ?>">
+                            <div class="cab-member-photo">
+                                <?php if ($fotoUrl !== '') : ?>
+                                    <img src="<?= html_escape($fotoUrl) ?>" alt="<?= html_escape($person['nama']) ?>" loading="lazy">
+                                <?php else : ?>
+                                    <div class="cab-member-placeholder">
+                                        <i class="fa-solid fa-user-tie"></i>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+
+                            <div class="cab-member-body">
+                                <span class="cab-member-role"><?= html_escape($person['jabatan']) ?></span>
+                                <h3><?= html_escape($person['nama']) ?></h3>
+                                <?php if (!empty($person['divisi'])) : ?>
+                                    <div class="cab-org-divisi" style="margin-bottom:8px;">
+                                        <i class="fa-solid fa-building-user me-1"></i>
+                                        <?= html_escape($person['divisi']) ?>
+                                    </div>
+                                <?php endif; ?>
+                                <?php if (!empty($person['deskripsi'])) : ?>
+                                    <p><?= nl2br(html_escape($person['deskripsi'])) ?></p>
+                                <?php endif; ?>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            </section>
         <?php else : ?>
-            <div class="cab-empty-state">
-                <i class="fa-solid fa-users"></i>
-                <h3>Data Struktur Belum Tersedia</h3>
-                <p>Informasi jajaran struktur organisasi akan segera diperbarui.</p>
+            <div class="cab-empty-state" style="padding:64px 24px;text-align:center;background:#fff;border:1px dashed #cbd5e1;border-radius:18px;">
+                <i class="fa-solid fa-users" style="font-size:42px;color:#94a3b8;margin-bottom:14px;"></i>
+                <h3 style="margin:0 0 8px;color:#0a2f6c;font-size:18px;font-weight:800;">Data Struktur Belum Tersedia</h3>
+                <p style="margin:0;color:#64748b;font-size:13px;">Informasi jajaran struktur organisasi akan segera diperbarui.</p>
             </div>
         <?php endif; ?>
 
@@ -402,35 +506,60 @@ $cabNamaPerusahaan = !empty($profil['nama_perusahaan'])
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    var grid = document.getElementById('cabStrukturGrid');
-    if (!grid) return;
+    var tabs = document.querySelectorAll('.cab-view-tab');
+    var viewBagan = document.getElementById('cabViewBagan');
+    var viewDaftar = document.getElementById('cabViewDaftar');
+    var divFilter = document.getElementById('cabPublicDivisiFilter');
 
-    if (window.CABUI && window.CABUI.createPager) {
-        window.CABUI.createPager(grid, '.cab-member-card', { perPage: 6 });
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            var target = this.getAttribute('data-view');
+            tabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+            if (viewBagan) viewBagan.style.display = target === 'bagan' ? 'block' : 'none';
+            if (viewDaftar) viewDaftar.style.display = target === 'daftar' ? 'block' : 'none';
+        });
+    });
+
+    if (divFilter) {
+        divFilter.addEventListener('change', function () {
+            var val = this.value;
+            document.querySelectorAll('.cab-struktur-clickable').forEach(function (el) {
+                var match = !val || el.getAttribute('data-divisi') === val;
+                el.style.display = match ? '' : 'none';
+            });
+        });
     }
 
-    grid.addEventListener('click', function (e) {
-        var card = e.target.closest('.cab-member-card');
+    document.addEventListener('click', function (e) {
+        var card = e.target.closest('.cab-struktur-clickable');
         if (!card || !window.CABUI) return;
         var foto = card.getAttribute('data-foto') || '';
         var nama = card.getAttribute('data-nama') || '';
         var jabatan = card.getAttribute('data-jabatan') || '';
+        var divisi = card.getAttribute('data-divisi') || '';
+        var atasan = card.getAttribute('data-atasan') || '';
         var desc = card.getAttribute('data-desc') || '';
 
         var wrap = document.createElement('div');
         wrap.innerHTML =
-            '<div style="height:280px;background:linear-gradient(135deg,#0a2f6c,#0d47a1);display:flex;align-items:center;justify-content:center;overflow:hidden;">' +
+            '<div style="height:260px;background:linear-gradient(135deg,#0a2f6c,#0d47a1);display:flex;align-items:center;justify-content:center;overflow:hidden;">' +
                 (foto
                     ? '<img src="' + foto.replace(/"/g, '&quot;') + '" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;">'
                     : '<div style="width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(251,191,36,.6);display:flex;align-items:center;justify-content:center;color:#fcd34d;font-size:38px;"><i class="fa-solid fa-user-tie"></i></div>') +
             '</div>' +
             '<div style="padding:26px 28px;">' +
-                '<span style="display:inline-block;margin-bottom:10px;padding:5px 12px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:11px;font-weight:800;"></span>' +
-                '<h3 style="margin:0 0 12px;color:#0a2f6c;font-size:22px;font-weight:800;"></h3>' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+                    '<span class="js-jabatan" style="padding:5px 12px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:11px;font-weight:800;"></span>' +
+                    (divisi ? '<span class="js-divisi" style="padding:5px 12px;border-radius:999px;background:#eff6ff;color:#0a2f6c;font-size:11px;font-weight:800;"></span>' : '') +
+                '</div>' +
+                '<h3 style="margin:0 0 8px;color:#0a2f6c;font-size:22px;font-weight:800;"></h3>' +
+                (atasan ? '<div class="js-atasan" style="font-size:12px;color:#64748b;margin-bottom:12px;"></div>' : '') +
                 '<p style="margin:0;color:#475569;font-size:14px;line-height:1.85;white-space:pre-line;"></p>' +
             '</div>';
-        wrap.querySelector('span').textContent = jabatan;
+        wrap.querySelector('.js-jabatan').textContent = jabatan;
+        if (divisi) wrap.querySelector('.js-divisi').textContent = divisi;
         wrap.querySelector('h3').textContent = nama;
+        if (atasan) wrap.querySelector('.js-atasan').textContent = 'Melapor ke: ' + atasan;
         wrap.querySelector('p').textContent = desc || 'Anggota jajaran manajemen PT Citra Abadi Bermartabat.';
         window.CABUI.openModal(wrap.innerHTML);
     });

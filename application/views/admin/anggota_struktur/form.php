@@ -1,4 +1,3 @@
-
 <?php
 $is_edit = !empty($anggota);
 $aksi = $is_edit
@@ -12,225 +11,214 @@ $aksi = $is_edit
     color: #17345f;
 }
 .anggota-form-header {
-    background: linear-gradient(120deg,#0b3479,#164b9b);
     color: #fff;
     padding: 28px 35px;
     border-radius: 16px;
-    margin-bottom: 25px;
-    box-shadow: 0 5px 15px rgba(11,52,121,.12);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 8px 24px rgba(10,47,108,.14);
 }
 .anggota-form-header h1 {
     font-size: 24px;
     font-weight: 700;
-    margin: 0 0 7px;
+    margin: 0 0 6px;
+    color: #fff;
 }
 .anggota-form-header p {
     font-size: 13px;
-    color: #e1eaff;
+    color: rgba(255,255,255,.85);
     margin: 0;
 }
 .anggota-form-alert {
     padding: 13px 17px;
-    border-radius: 9px;
+    border-radius: 10px;
     margin-bottom: 20px;
-    background: #fff0f0;
-    color: #c52b35;
-    border: 1px solid #f3c5c5;
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
     font-size: 13px;
 }
 .anggota-form-card {
     background: #fff;
-    border: 1px solid #e7edf5;
-    border-radius: 14px;
-    padding: 25px;
-    box-shadow: 0 4px 13px rgba(20,48,86,.045);
-}
-.anggota-form-card h2 {
-    font-size: 18px;
-    font-weight: 700;
-    color: #17345f;
-    margin-bottom: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 8px 24px rgba(10,47,108,.05);
+    max-width: 860px;
 }
 .anggota-form-label {
     display: block;
-    color: #334b6e;
+    color: #0a2f6c;
     font-size: 12px;
     font-weight: 700;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
 }
-.anggota-form-label span {
-    color: #d33a42;
-}
+.anggota-form-label span { color: #dc2626; }
 .anggota-form-control {
     width: 100%;
-    border: 1px solid #dce5f1;
+    border: 1px solid #cbd5e1;
     background: #fff;
-    border-radius: 9px;
+    border-radius: 10px;
     padding: 11px 13px;
     outline: none;
-    color: #334b6e;
-    font-size: 12px;
+    color: #1e293b;
+    font-size: 13px;
 }
 .anggota-form-control:focus {
-    border-color: #2360b4;
-    box-shadow: 0 0 0 3px rgba(35,96,180,.09);
+    border-color: #0d47a1;
+    box-shadow: 0 0 0 3px rgba(13,71,161,.12);
 }
 .anggota-form-hint {
     display: block;
-    color: #8796aa;
+    color: #64748b;
     font-size: 11px;
-    margin-top: 7px;
-}
-.anggota-preview {
-    margin-top: 14px;
+    margin-top: 6px;
 }
 .anggota-preview img {
-    width: 125px;
-    height: 125px;
+    width: 110px;
+    height: 110px;
     object-fit: cover;
-    border-radius: 9px;
-    border: 1px solid #e7edf5;
-}
-.anggota-preview p {
-    color: #74849b;
-    font-size: 12px;
-    margin-bottom: 8px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-top: 10px;
 }
 .anggota-form-actions {
     display: flex;
     justify-content: flex-end;
-    gap: 9px;
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px solid #edf1f6;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #f1f5f9;
 }
-.btn-form {
-    padding: 11px 18px;
-    border-radius: 9px;
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none;
-    border: none;
-    transition: .2s;
-    cursor: pointer;
-}
-.btn-form-back {
-    background: #e8f0ff;
-    color: #1750a0;
-}
-.btn-form-back:hover {
-    background: #1750a0;
-    color: #fff;
-}
-.btn-form-save {
-    background: #ffa412;
-    color: #102e5c;
-}
-.btn-form-save:hover {
-    background: #ffb52e;
-    color: #102e5c;
-    transform: translateY(-2px);
-}
-@media(max-width:768px) {
-    .anggota-form-content {
-        padding: 0 20px 25px;
-    }
-    .anggota-form-header {
-        padding: 23px 20px;
-    }
-}
-@media(max-width:560px) {
-    .anggota-form-content {
-        padding: 0 15px 20px;
-    }
-    .anggota-form-header h1 {
-        font-size: 21px;
-    }
-    .anggota-form-card {
-        padding: 18px;
-    }
-    .anggota-form-actions {
-        flex-direction: column-reverse;
-    }
-    .btn-form {
-        text-align: center;
-        width: 100%;
-    }
+@media (max-width: 768px) {
+    .anggota-form-content { padding: 0 16px 24px; }
+    .anggota-form-header { padding: 22px 20px; }
+    .anggota-form-card { padding: 20px; }
 }
 </style>
 
 <div class="anggota-form-content">
-
     <div class="anggota-form-header">
-        <h1><?= $is_edit ? 'Edit Anggota Struktur' : 'Tambah Anggota Struktur' ?></h1>
-        <p><?= $is_edit ? 'Perbarui informasi anggota struktur perusahaan.' : 'Tambahkan anggota baru ke dalam struktur perusahaan.' ?></p>
+        <div>
+            <h1><?= html_escape($judul) ?></h1>
+            <p>Tentukan level posisi, divisi, dan atasan langsung agar bagan struktur di website tersusun rapi otomatis.</p>
+        </div>
+        <a href="<?= base_url('admin/anggota_struktur') ?>" class="btn btn-light fw-bold btn-sm px-3 py-2">
+            <i class="fa-solid fa-arrow-left me-1"></i> Kembali
+        </a>
     </div>
 
-    <?php if ($this->session->flashdata('error')): ?>
+    <?php if ($this->session->flashdata('error')) : ?>
         <div class="anggota-form-alert">
-            <i class="fa-solid fa-circle-exclamation"></i>
-            <?= $this->session->flashdata('error') ?>
+            <?= html_escape($this->session->flashdata('error')) ?>
         </div>
     <?php endif; ?>
 
     <div class="anggota-form-card">
-        <h2>Informasi Anggota</h2>
-
-        <form action="<?= $aksi ?>" method="POST" enctype="multipart/form-data">
-            <div class="row g-4">
-
+        <?= form_open_multipart($aksi) ?>
+            <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="anggota-form-label">Nama Anggota <span>*</span></label>
-                    <input type="text" name="nama" class="anggota-form-control" maxlength="100" required
-                           value="<?= $is_edit ? html_escape($anggota->nama) : '' ?>"
-                           placeholder="Masukkan nama anggota">
+                    <label class="anggota-form-label">Nama Lengkap <span>*</span></label>
+                    <input type="text"
+                           name="nama"
+                           class="anggota-form-control"
+                           value="<?= html_escape($anggota->nama ?? '') ?>"
+                           placeholder="Contoh: Cahyo"
+                           required>
                 </div>
 
                 <div class="col-md-6">
                     <label class="anggota-form-label">Jabatan <span>*</span></label>
-                    <input type="text" name="jabatan" class="anggota-form-control" maxlength="100" required
-                           value="<?= $is_edit ? html_escape($anggota->jabatan) : '' ?>"
-                           placeholder="Contoh: Direktur Utama">
+                    <input type="text"
+                           name="jabatan"
+                           class="anggota-form-control"
+                           value="<?= html_escape($anggota->jabatan ?? '') ?>"
+                           placeholder="Contoh: Direktur Utama"
+                           required>
                 </div>
 
-                <div class="col-md-6">
-                    <label class="anggota-form-label">Foto Anggota</label>
-                    <input type="file" name="foto" class="anggota-form-control" accept=".jpg,.jpeg,.png,.webp">
-                    <small class="anggota-form-hint">Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.</small>
+                <div class="col-md-4">
+                    <label class="anggota-form-label">Level Posisi di Bagan</label>
+                    <select name="level" class="anggota-form-control">
+                        <?php foreach ($level_list as $lvlKey => $lvlLabel) : ?>
+                            <option value="<?= (int) $lvlKey ?>"
+                                    <?= ((int) ($anggota->level ?? 1) === (int) $lvlKey) ? 'selected' : '' ?>>
+                                <?= html_escape($lvlLabel) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
 
-                    <?php if ($is_edit && !empty($anggota->foto) && file_exists(FCPATH . 'assets/uploads/anggota_struktur/' . $anggota->foto)): ?>
+                <div class="col-md-4">
+                    <label class="anggota-form-label">Divisi / Bagian</label>
+                    <select name="divisi" class="anggota-form-control">
+                        <?php foreach ($divisi_list as $div) : ?>
+                            <option value="<?= html_escape($div) ?>"
+                                    <?= (($anggota->divisi ?? 'Direksi') === $div) ? 'selected' : '' ?>>
+                                <?= html_escape($div) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="anggota-form-label">Atasan Langsung</label>
+                    <select name="id_atasan" class="anggota-form-control">
+                        <option value="0">— Pimpinan Tertinggi (Tidak Ada) —</option>
+                        <?php if (!empty($atasan_list)) : ?>
+                            <?php foreach ($atasan_list as $atasan) : ?>
+                                <option value="<?= (int) $atasan->id_anggota ?>"
+                                        <?= ((int) ($anggota->id_atasan ?? 0) === (int) $atasan->id_anggota) ? 'selected' : '' ?>>
+                                    <?= html_escape($atasan->nama) ?> (<?= html_escape($atasan->jabatan) ?>)
+                                </option>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="anggota-form-label">Urutan Tampil</label>
+                    <input type="number"
+                           name="urutan"
+                           class="anggota-form-control"
+                           value="<?= (int) ($anggota->urutan ?? 0) ?>"
+                           min="0">
+                    <small class="anggota-form-hint">Angka terkecil tampil lebih dulu (0, 1, 2...).</small>
+                </div>
+
+                <div class="col-md-8">
+                    <label class="anggota-form-label">Foto Profil (JPG, PNG, WEBP, maks 2MB)</label>
+                    <input type="file"
+                           name="foto"
+                           class="anggota-form-control"
+                           accept=".jpg,.jpeg,.png,.webp">
+                    <?php if (!empty($anggota->foto)) : ?>
                         <div class="anggota-preview">
-                            <p>Foto saat ini:</p>
-                            <img src="<?= base_url('assets/uploads/anggota_struktur/' . rawurlencode($anggota->foto)) ?>" alt="Foto anggota">
-                            <small class="anggota-form-hint">Kosongkan jika tidak ingin mengganti foto.</small>
+                            <img src="<?= base_url('assets/uploads/anggota_struktur/' . $anggota->foto) ?>" alt="Foto saat ini">
                         </div>
                     <?php endif; ?>
                 </div>
 
-                <div class="col-md-6">
-                    <label class="anggota-form-label">Urutan Tampil</label>
-                    <input type="number" name="urutan" class="anggota-form-control" min="0"
-                           value="<?= $is_edit ? (int) $anggota->urutan : 0 ?>">
-                    <small class="anggota-form-hint">Angka lebih kecil akan ditampilkan lebih dahulu.</small>
-                </div>
-
                 <div class="col-12">
-                    <label class="anggota-form-label">Deskripsi Anggota</label>
-                    <textarea name="deskripsi" class="anggota-form-control" rows="4"
-                              placeholder="Masukkan deskripsi singkat anggota"><?= $is_edit ? html_escape($anggota->deskripsi) : '' ?></textarea>
+                    <label class="anggota-form-label">Deskripsi / Profil Singkat</label>
+                    <textarea name="deskripsi"
+                              rows="3"
+                              class="anggota-form-control"
+                              placeholder="Tuliskan latar belakang, tugas, atau pengalaman singkat..."><?= html_escape($anggota->deskripsi ?? '') ?></textarea>
                 </div>
-
             </div>
 
             <div class="anggota-form-actions">
-                <a href="<?= base_url('admin/anggota_struktur') ?>" class="btn-form btn-form-back">
-                    <i class="fa-solid fa-arrow-left"></i> Kembali
-                </a>
-                <button type="submit" class="btn-form btn-form-save">
-                    <i class="fa-solid fa-floppy-disk"></i>
-                    <?= $is_edit ? 'Simpan Perubahan' : 'Simpan Anggota' ?>
+                <a href="<?= base_url('admin/anggota_struktur') ?>" class="btn btn-light fw-bold px-4">Batal</a>
+                <button type="submit" class="btn btn-primary fw-bold px-4" style="background:#0a2f6c;border-color:#0a2f6c;">
+                    <i class="fa-solid fa-save me-1"></i>
+                    <?= $is_edit ? 'Simpan Perubahan' : 'Tambahkan ke Struktur' ?>
                 </button>
             </div>
-        </form>
+        <?= form_close() ?>
     </div>
 </div>
