@@ -14,7 +14,12 @@ $cabDetailImage = function ($path) {
         return $path;
     }
 
-    return base_url(ltrim($path, '/'));
+    $clean = ltrim($path, '/');
+    if (strpos($clean, 'assets/') === 0) {
+        return base_url($clean);
+    }
+
+    return base_url('assets/uploads/produk/' . $clean);
 };
 
 // Tentukan tautan WhatsApp
@@ -458,6 +463,10 @@ $cabDetailUrl = base_url('produk');
                     <p class="cab-detail-short">
                         <?= nl2br(html_escape($item['deskripsi_singkat'])) ?>
                     </p>
+                <?php elseif (!empty($item['deskripsi'])) : ?>
+                    <p class="cab-detail-short">
+                        <?= nl2br(html_escape(character_limiter(strip_tags((string) $item['deskripsi']), 220))) ?>
+                    </p>
                 <?php endif; ?>
 
                 <div class="cab-detail-divider"></div>
@@ -496,7 +505,7 @@ $cabDetailUrl = base_url('produk');
 
                     <?php endif; ?>
 
-                    <a href="<?= base_url('kontak') ?>"
+                    <a href="<?= base_url('kontak-kami') ?>"
                        class="cab-detail-contact">
                         <i class="fa-regular fa-envelope"></i>
                         Hubungi Kami
@@ -518,6 +527,8 @@ $cabDetailUrl = base_url('produk');
             <div class="cab-detail-description">
                 <?php if (!empty($item['deskripsi'])) : ?>
                     <?= nl2br(html_escape($item['deskripsi'])) ?>
+                <?php elseif (!empty($item['deskripsi_singkat'])) : ?>
+                    <?= nl2br(html_escape($item['deskripsi_singkat'])) ?>
                 <?php else : ?>
                     Informasi lengkap mengenai produk ini dapat ditanyakan
                     langsung kepada tim PT Citra Abadi Bermartabat.

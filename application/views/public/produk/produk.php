@@ -12,7 +12,12 @@ $cabProdukImage = function ($path) {
         return $path;
     }
 
-    return base_url(ltrim($path, '/'));
+    $clean = ltrim($path, '/');
+    if (strpos($clean, 'assets/') === 0) {
+        return base_url($clean);
+    }
+
+    return base_url('assets/uploads/produk/' . $clean);
 };
 
 $cabProdukDetailUrl = function ($produk) {
@@ -231,35 +236,44 @@ $cabProdukKategoriUrl = function ($id) use ($keyword) {
 
     .cab-product-card {
         position: relative;
+        display: flex;
+        flex-direction: column;
         overflow: hidden;
-        border: 1px solid #e8edf4;
-        border-radius: 15px;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
         background: #fff;
-        box-shadow: 0 7px 25px rgba(15,23,42,.045);
-        transition: transform .25s ease, box-shadow .25s ease;
+        box-shadow: 0 8px 26px rgba(10,47,108,.05);
+        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
 
     .cab-product-card:hover {
         transform: translateY(-6px);
-        box-shadow: 0 16px 35px rgba(15,23,42,.10);
+        border-color: #fbbf24;
+        box-shadow: 0 18px 38px rgba(10,47,108,.11);
     }
 
     .cab-product-card-image {
+        display: flex;
+        align-items: center;
+        justify-content: center;
         position: relative;
-        height: 245px;
+        height: 240px;
+        padding: 16px;
         overflow: hidden;
-        background: #edf2f7;
+        background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+        border-bottom: 1px solid #f1f5f9;
     }
 
     .cab-product-card-image img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
-        transition: transform .5s ease;
+        max-height: 208px;
+        object-fit: contain;
+        transition: transform .45s ease;
     }
 
     .cab-product-card:hover .cab-product-card-image img {
-        transform: scale(1.06);
+        transform: scale(1.04);
     }
 
     .cab-product-card-category {
@@ -532,7 +546,6 @@ $cabProdukKategoriUrl = function ($id) use ($keyword) {
                 <select name="kategori"
                         id="cabProdukKategoriSelect"
                         aria-label="Pilih Kategori Produk"
-                        onchange="this.form.submit()"
                         style="height:44px;padding:0 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0a2f6c;font-size:13px;font-weight:700;outline:none;cursor:pointer;min-width:190px;">
                     <option value="">Semua Kategori</option>
                     <?php foreach ($kategori as $kat) : ?>
@@ -545,6 +558,7 @@ $cabProdukKategoriUrl = function ($id) use ($keyword) {
 
                 <div class="cab-product-search">
                     <input type="text"
+                           id="cabProdukSearchInput"
                            name="q"
                            value="<?= html_escape($keyword) ?>"
                            placeholder="Cari nama produk...">
@@ -563,9 +577,15 @@ $cabProdukKategoriUrl = function ($id) use ($keyword) {
 
             <?php if (!empty($produk)) : ?>
 
-                <?php foreach ($produk as $idx => $item) : ?>
+                <?php foreach ($produk as $idx => $item) :
+                    $searchBlob = strtolower(trim(($item['nama_produk'] ?? '') . ' ' . ($item['nama_kategori'] ?? '') . ' ' . ($item['deskripsi_singkat'] ?? '') . ' ' . ($item['berat'] ?? '')));
+                ?>
 
-                    <article class="cab-product-card" data-reveal data-delay="<?= min($idx * 70, 350) ?>">
+                    <article class="cab-product-card"
+                             data-reveal
+                             data-delay="<?= min($idx * 70, 350) ?>"
+                             data-kategori-id="<?= (int) ($item['id_kategori'] ?? 0) ?>"
+                             data-search="<?= html_escape($searchBlob) ?>">
 
                         <a href="<?= html_escape($cabProdukDetailUrl($item)) ?>"
                            class="cab-product-card-image">
@@ -644,6 +664,12 @@ $cabProdukKategoriUrl = function ($id) use ($keyword) {
 
         </div>
 
+        <div id="cabProdukDynamicEmpty" class="cab-product-empty" style="display:none;grid-column:1/-1;margin-bottom:24px;">
+            <i class="fa-solid fa-box-open"></i>
+            <h3>Produk Tidak Ditemukan</h3>
+            <p>Tidak ada produk yang cocok dengan kategori atau kata kunci pencarian Anda.</p>
+        </div>
+
         <!-- CTA -->
         <section class="cab-product-cta" data-reveal>
 
@@ -670,8 +696,71 @@ $cabProdukKategoriUrl = function ($id) use ($keyword) {
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     var grid = document.getElementById('cabProdukGrid');
-    if (grid && window.CABUI && window.CABUI.createPager) {
-        window.CABUI.createPager(grid, '.cab-product-card', { perPage: 6 });
+    var katSelect = document.getElementById('cabProdukKategoriSelect');
+    var searchInput = document.getElementById('cabProdukSearchInput');
+    var filterForm = document.getElementById('cabProdukFilterForm');
+    var emptyBox = document.getElementById('cabProdukDynamicEmpty');
+    if (!grid) return;
+
+    var pager = (window.CABUI && window.CABUI.createPager)
+        ? window.CABUI.createPager(grid, '.cab-product-card', { perPage: 6 })
+        : { refresh: function () {} };
+
+    var state = {
+        kategori: katSelect ? katSelect.value : '',
+        q: searchInput ? searchInput.value : ''
+    };
+
+    function applyFilter() {
+        var cards = grid.querySelectorAll('.cab-product-card');
+        var q = (state.q || '').trim().toLowerCase();
+        var visibleCount = 0;
+
+        cards.forEach(function (card) {
+            var matchKat = !state.kategori || card.getAttribute('data-kategori-id') === state.kategori;
+            var matchQ = !q || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
+            var show = matchKat && matchQ;
+            card.setAttribute('data-filter-hidden', show ? '0' : '1');
+            if (show) visibleCount++;
+        });
+
+        if (emptyBox) {
+            emptyBox.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+        grid.style.display = visibleCount === 0 ? 'none' : '';
+        pager.refresh(true);
+
+        if (window.CABStore) {
+            window.CABStore.setState({ produkFilter: state });
+        }
+
+        var params = new URLSearchParams();
+        if (state.kategori) params.set('kategori', state.kategori);
+        if (q) params.set('q', state.q.trim());
+        window.history.replaceState({}, '', window.location.pathname + (params.toString() ? '?' + params.toString() : ''));
+    }
+
+    if (katSelect) {
+        katSelect.addEventListener('change', function () {
+            state.kategori = this.value;
+            applyFilter();
+        });
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('input', function () {
+            state.q = this.value;
+            applyFilter();
+        });
+    }
+
+    if (filterForm) {
+        filterForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (katSelect) state.kategori = katSelect.value;
+            if (searchInput) state.q = searchInput.value;
+            applyFilter();
+        });
     }
 });
 </script>
