@@ -29,6 +29,24 @@ if (!empty($logoUrl) && !preg_match('/^https?:\/\//i', $logoUrl)) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title><?= html_escape($namaPerusahaan) ?></title>
+    <meta name="description" content="PT Citra Abadi Bermartabat (PT CAB) adalah perusahaan produsen, penggilingan padi, dan distribusi beras berkualitas terpadu di Kabupaten Karanganyar, Jawa Tengah.">
+    <link rel="icon" type="image/webp" href="<?= html_escape($logoUrl) ?>">
+    <link rel="shortcut icon" type="image/webp" href="<?= html_escape($logoUrl) ?>">
+    <link rel="apple-touch-icon" href="<?= html_escape($logoUrl) ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<?= html_escape($namaPerusahaan) ?>">
+    <meta property="og:description" content="Pusat Industri Penggilingan Padi & Distribusi Beras Berkualitas Terpadu - PT Citra Abadi Bermartabat.">
+    <meta property="og:image" content="<?= html_escape($logoUrl) ?>">
+    <meta property="og:url" content="<?= html_escape(current_url()) ?>">
+    <script type="application/ld+json">
+    <?= json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'Organization',
+        'name' => $namaPerusahaan,
+        'url' => base_url(),
+        'logo' => $logoUrl
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>
+    </script>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">

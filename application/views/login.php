@@ -7,6 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.tailwindcss.com"></script>
     <title><?= html_escape($judul); ?></title>
+    <link rel="icon" type="image/webp" href="<?= base_url('assets/images/logo-cab.webp'); ?>">
+    <link rel="shortcut icon" type="image/webp" href="<?= base_url('assets/images/logo-cab.webp'); ?>">
+    <link rel="apple-touch-icon" href="<?= base_url('assets/images/logo-cab.webp'); ?>">
 
     <style>
         * {
