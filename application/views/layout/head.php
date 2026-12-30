@@ -283,10 +283,11 @@
             background-color: rgba(255, 255, 255, .10);
         }
 
-        .sidebar-menu > li > a.active {
-            background-color: #fca311;
-            color: #1f2937;
+        .sidebar-menu > li > a.active:not(.dropdown-toggle) {
+            background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+            color: #0a2f6c;
             font-weight: 700;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, .28);
         }
 
         .dropdown-toggle::after {
@@ -297,7 +298,7 @@
         .dropdown-arrow {
             font-size: 9px;
             margin-left: auto;
-            transition: transform .2s ease;
+            transition: transform .25s ease;
         }
 
         .menu-dropdown.open > .dropdown-toggle .dropdown-arrow {
@@ -308,27 +309,30 @@
             cursor: pointer;
         }
 
-        .menu-dropdown.open > .dropdown-toggle {
-            background-color: #fca311;
-            color: #1f2937;
+        .menu-dropdown.open > .dropdown-toggle,
+        .sidebar-menu > li > a.dropdown-toggle.active {
+            background: rgba(251, 191, 36, .16);
+            border-left: 3px solid #fbbf24;
+            color: #fde68a;
             font-weight: 700;
         }
 
         .submenu {
             list-style: none;
-            margin: 2px 0 5px;
-            padding: 0 0 0 7px;
+            margin: 4px 0 8px 12px;
+            padding: 0 0 0 10px;
+            border-left: 1.5px solid rgba(147, 197, 253, .25);
             max-height: 0;
             overflow: hidden;
-            transition: max-height .25s ease;
+            transition: max-height .28s ease;
         }
 
         .menu-dropdown.open > .submenu {
-            max-height: 180px;
+            max-height: 220px;
         }
 
         .submenu li {
-            margin: 2px 0;
+            margin: 3px 0;
         }
 
         .submenu a {
@@ -336,10 +340,10 @@
             align-items: center;
             width: 100%;
             min-height: 34px;
-            padding: 8px 13px;
+            padding: 8px 12px;
             border-radius: 8px;
-            background-color: rgba(10, 47, 108, 0.55);
-            color: #e5ecff;
+            background-color: transparent;
+            color: rgba(229, 236, 255, .86);
             text-decoration: none;
             font-size: 11px;
             font-weight: 500;
@@ -347,14 +351,16 @@
         }
 
         .submenu a:hover {
-            background-color: rgba(255, 255, 255, .13);
+            background-color: rgba(255, 255, 255, .12);
             color: #fff;
+            transform: translateX(2px);
         }
 
         .submenu a.active {
-            background-color: rgba(13, 71, 161, 0.85);
-            color: #fff;
-            font-weight: 600;
+            background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+            color: #0a2f6c;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, .28);
         }
 
         .sidebar-footer {

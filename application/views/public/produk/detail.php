@@ -93,27 +93,37 @@ $cabDetailUrl = base_url('produk');
 
     .cab-detail-main {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 45px;
-        align-items: start;
+        grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+        gap: 36px;
+        align-items: center;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 22px;
+        padding: 30px;
+        box-shadow: 0 14px 36px rgba(10,47,108,.06);
     }
 
     .cab-detail-image {
         position: relative;
         overflow: hidden;
-        min-height: 400px;
+        height: 360px;
+        min-height: 0;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         border: 1px solid #e2e8f0;
         border-radius: 16px;
-        background: #edf2f7;
-        box-shadow: 0 10px 30px rgba(15,23,42,.07);
+        background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
     }
 
     .cab-detail-image img {
         width: 100%;
         height: 100%;
-        min-height: 400px;
+        max-height: 320px;
+        min-height: 0;
         display: block;
-        object-fit: cover;
+        object-fit: contain;
     }
 
     .cab-detail-featured {
