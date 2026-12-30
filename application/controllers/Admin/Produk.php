@@ -53,7 +53,7 @@ class Produk extends CI_Controller
         } else {
             // Konfigurasi Upload
             $config['upload_path'] = './assets/uploads/produk/';
-            $config['allowed_types'] = 'jpg|jpeg|png';
+            $config['allowed_types'] = 'jpg|jpeg|png|webp';
             $config['max_size'] = 2048; // 2MB
             $config['encrypt_name'] = TRUE; // Nama file unik otomatis
 
@@ -83,20 +83,10 @@ class Produk extends CI_Controller
             $nama_produk = $this->input->post('nama_produk');
             $slug = url_title($nama_produk, 'dash', TRUE);
 
-            // Logika WhatsApp
-            $nomor_wa = $this->input->post('nomor_whatsapp');
-            $tautan_wa = '';
-            if (!empty($nomor_wa)) {
-                // Bersihkan nomor dari karakter non-digit
-                $nomor_wa = preg_replace('/[^0-9]/', '', $nomor_wa);
-                // Ubah 08 menjadi 628
-                if (substr($nomor_wa, 0, 1) === '0') {
-                    $nomor_wa = '62' . substr($nomor_wa, 1);
-                } elseif (substr($nomor_wa, 0, 2) !== '62') {
-                    $nomor_wa = '62' . $nomor_wa;
-                }
-                $tautan_wa = 'https://wa.me/' . $nomor_wa;
-            }
+            // Logika WhatsApp (mendukung link katalog wa.me/p/... maupun nomor HP)
+            $waParsed = $this->_parse_whatsapp($this->input->post('nomor_whatsapp'), $nama_produk);
+            $nomor_wa = $waParsed['nomor'];
+            $tautan_wa = $waParsed['tautan'];
 
             $data = [
                 'id_kategori' => $this->input->post('id_kategori'),
@@ -174,18 +164,10 @@ class Produk extends CI_Controller
             $nama_produk = $this->input->post('nama_produk');
             $slug = url_title($nama_produk, 'dash', TRUE);
 
-            // Logika WhatsApp
-            $nomor_wa = $this->input->post('nomor_whatsapp');
-            $tautan_wa = '';
-            if (!empty($nomor_wa)) {
-                $nomor_wa = preg_replace('/[^0-9]/', '', $nomor_wa);
-                if (substr($nomor_wa, 0, 1) === '0') {
-                    $nomor_wa = '62' . substr($nomor_wa, 1);
-                } elseif (substr($nomor_wa, 0, 2) !== '62') {
-                    $nomor_wa = '62' . $nomor_wa;
-                }
-                $tautan_wa = 'https://wa.me/' . $nomor_wa;
-            }
+            // Logika WhatsApp (mendukung link katalog wa.me/p/... maupun nomor HP)
+            $waParsed = $this->_parse_whatsapp($this->input->post('nomor_whatsapp'), $nama_produk);
+            $nomor_wa = $waParsed['nomor'];
+            $tautan_wa = $waParsed['tautan'];
 
             $data = [
                 'id_kategori' => $this->input->post('id_kategori'),
@@ -243,5 +225,44 @@ class Produk extends CI_Controller
         }
 
         redirect('admin/produk');
+    }
+
+    /**
+     * Parse input WhatsApp: mendukung URL katalog (wa.me/p/...) maupun nomor HP.
+     */
+    private function _parse_whatsapp($rawInput, $namaProduk = '')
+    {
+        $raw = trim((string) $rawInput);
+        if ($raw === '') {
+            return ['nomor' => '', 'tautan' => ''];
+        }
+
+        // Jika input berupa URL (mis. https://wa.me/p/5501972729931044/6281229080618)
+        if (preg_match('/^(https?:\/\/|wa\.me\/|api\.whatsapp\.com\/)/i', $raw)) {
+            $url = preg_match('/^https?:\/\//i', $raw) ? $raw : 'https://' . ltrim($raw, '/');
+            $nomor = '';
+            if (preg_match('/wa\.me\/p\/\d+\/(\d+)/i', $url, $m)) {
+                $nomor = $m[1];
+            } elseif (preg_match('/wa\.me\/(\d+)/i', $url, $m)) {
+                $nomor = $m[1];
+            }
+            return ['nomor' => $nomor, 'tautan' => $url];
+        }
+
+        // Jika input berupa nomor HP biasa
+        $digits = preg_replace('/[^0-9]/', '', $raw);
+        if ($digits === '') {
+            return ['nomor' => '', 'tautan' => ''];
+        }
+        if (substr($digits, 0, 1) === '0') {
+            $digits = '62' . substr($digits, 1);
+        } elseif (substr($digits, 0, 2) !== '62') {
+            $digits = '62' . $digits;
+        }
+        $pesan = 'Halo PT Citra Abadi Bermartabat, saya ingin mendapatkan informasi mengenai produk ' . $namaProduk . '.';
+        return [
+            'nomor' => $digits,
+            'tautan' => 'https://wa.me/' . $digits . '?text=' . rawurlencode($pesan)
+        ];
     }
 }

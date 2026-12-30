@@ -24,27 +24,30 @@ $cabDetailImage = function ($path) {
 
 // Tentukan tautan WhatsApp
 $cabWaUrl = '';
+$rawTautan = trim((string) ($item['tautan_whatsapp'] ?? ''));
+$rawNomor = trim((string) ($item['nomor_whatsapp'] ?? ''));
+$pesanProduk = 'Halo PT Citra Abadi Bermartabat, saya ingin bertanya / memesan produk: ' . ($item['nama_produk'] ?? '');
 
-if (!empty($item['tautan_whatsapp'])) {
-    $cabWaUrl = trim($item['tautan_whatsapp']);
-
-    if (!preg_match('/^https?:\/\//i', $cabWaUrl)) {
-        $cabWaUrl = 'https://' . ltrim($cabWaUrl, '/');
-    }
-} elseif (!empty($item['nomor_whatsapp'])) {
-    $nomor = preg_replace('/[^0-9]/', '', $item['nomor_whatsapp']);
-
+if ($rawTautan !== '' && preg_match('/wa\.me\/p\/\d+\/\d+/i', $rawTautan)) {
+    // Link katalog WhatsApp Business asli
+    $cabWaUrl = preg_match('/^https?:\/\//i', $rawTautan) ? $rawTautan : 'https://' . ltrim($rawTautan, '/');
+} elseif ($rawTautan !== '' && preg_match('/wa\.me\/(\d{8,15})(?:\?|$)/i', $rawTautan, $m)) {
+    // Nomor WA valid pada tautan -> arahkan ke nomor dengan pesan nama produk
+    $cabWaUrl = 'https://wa.me/' . $m[1] . '?text=' . rawurlencode($pesanProduk);
+} elseif ($rawNomor !== '') {
+    $nomor = preg_replace('/[^0-9]/', '', $rawNomor);
     if (substr($nomor, 0, 1) === '0') {
         $nomor = '62' . substr($nomor, 1);
-    } elseif (substr($nomor, 0, 1) === '8') {
+    } elseif (substr($nomor, 0, 2) !== '62') {
         $nomor = '62' . $nomor;
     }
-
-    if ($nomor !== '') {
-        $pesan = 'Halo PT Citra Abadi Bermartabat, saya ingin mendapatkan informasi mengenai produk ' . $item['nama_produk'] . '.';
-
-        $cabWaUrl = 'https://wa.me/' . $nomor . '?text=' . rawurlencode($pesan);
+    if (strlen($nomor) >= 9 && strlen($nomor) <= 15) {
+        $cabWaUrl = 'https://wa.me/' . $nomor . '?text=' . rawurlencode($pesanProduk);
     }
+}
+
+if ($cabWaUrl === '') {
+    $cabWaUrl = 'https://wa.me/6281229080618?text=' . rawurlencode($pesanProduk);
 }
 
 $cabDetailUrl = base_url('produk');
